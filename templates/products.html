@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Products – A Square Solutions{% endblock %}
+{% block extra_head %}
+<style>
+.prod-card-slideshow {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+  background: #eee;
+}
+.prod-card-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease-in-out;
+}
+.prod-card-slide img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  display: block;
+}
+.prod-card-slide.active { opacity: 1; }
+</style>
+{% endblock %}
+{% block content %}
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{{ url_for('home') }}">Home</a> &rsaquo; <span class="current">Products</span>
+    </div>
+    <h2>Our Products</h2>
+    <p>A complete range of MEP electrical, mechanical and plumbing solutions.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="grid-3">
+      {% for slug, p in products.items() %}
+      <a href="{{ url_for('product_detail', slug=slug) }}" class="img-card">
+        <div class="img-card-img" style="padding:0;overflow:hidden;">
+          {% if p.imgs %}
+          <div class="prod-card-slideshow" data-slideshow="{{ loop.index0 }}">
+            {% for imgfile in p.imgs %}
+            <div class="prod-card-slide {% if loop.first %}active{% endif %}">
+              <img src="{{ url_for('static', filename='img/products/' + imgfile) }}"
+                   alt="{{ p.title }}"
+                   onerror="this.parentElement.style.display='none';">
+            </div>
+            {% endfor %}
+          </div>
+          {% else %}
+          <img src="{{ url_for('static', filename='img/products/' + p.img) }}"
+               alt="{{ p.title }}"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+          <span class="img-card-icon-fallback" style="display:none;">{{ p.icon }}</span>
+          {% endif %}
+        </div>
+        <div class="img-card-body">
+          <h4>{{ p.title }}</h4>
+          <p>{{ p.sub }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+{% block extra_scripts %}
+<script>
+// Auto-advance each product card slideshow independently
+document.querySelectorAll('.prod-card-slideshow').forEach(function(ss) {
+  var slides = ss.querySelectorAll('.prod-card-slide');
+  if (slides.length < 2) return;
+  var cur = 0;
+  setInterval(function() {
+    slides[cur].classList.remove('active');
+    cur = (cur + 1) % slides.length;
+    slides[cur].classList.add('active');
+  }, 2800 + Math.random() * 800); // slight offset so they don't all flip together
+});
+</script>
+{% endblock %}

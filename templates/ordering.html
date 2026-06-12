@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}Ordering &amp; Delivery – A Square Solutions{% endblock %}
+
+{% block content %}
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{{ url_for('home') }}">Home</a> &rsaquo; <span class="current">Ordering &amp; Delivery</span>
+    </div>
+    <h2>Ordering &amp; Delivery</h2>
+    <p>A simple, transparent process — from enquiry to delivery at your door.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+    <h2 class="section-title">How to Order</h2>
+    <br>
+    <div class="grid-3">
+      <div class="card">
+        <div class="step-badge">1</div>
+        <h3>Submit an Enquiry</h3>
+        <p>Contact us via email, phone or the enquiry form on this website with your product requirements, quantities and preferred brands.</p>
+      </div>
+      <div class="card">
+        <div class="step-badge">2</div>
+        <h3>Receive a Quotation</h3>
+        <p>Our team will prepare a detailed quotation including product specifications, pricing, availability and estimated lead times.</p>
+      </div>
+      <div class="card">
+        <div class="step-badge">3</div>
+        <h3>Confirm Your Order</h3>
+        <p>Once you approve the quotation, confirm your purchase order and make the agreed payment to initiate procurement.</p>
+      </div>
+      <div class="card">
+        <div class="step-badge">4</div>
+        <h3>Procurement &amp; Inspection</h3>
+        <p>We procure goods directly from manufacturers or authorised distributors. All products are inspected for quality before dispatch.</p>
+      </div>
+      <div class="card">
+        <div class="step-badge">5</div>
+        <h3>Shipping &amp; Logistics</h3>
+        <p>We arrange shipping to your destination — domestic or international. Full documentation including packing lists and invoices provided.</p>
+      </div>
+      <div class="card">
+        <div class="step-badge">6</div>
+        <h3>Delivery &amp; After Sales</h3>
+        <p>Goods delivered to your site or port. Our team remains available for any post-delivery queries or support requirements.</p>
+      </div>
+    </div>
+
+    <br><br>
+    <h2 class="section-title">Delivery Information</h2>
+    <br>
+    <table>
+      <thead>
+        <tr>
+          <th>Destination</th>
+          <th>Typical Lead Time</th>
+          <th>Shipping Method</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>India (Domestic)</td><td>3–7 business days</td><td>Road / Air</td></tr>
+        <tr><td>East Africa (Kenya, Tanzania)</td><td>15–25 days</td><td>Sea Freight / Air</td></tr>
+        <tr><td>West Africa</td><td>20–30 days</td><td>Sea Freight</td></tr>
+        <tr><td>Middle East</td><td>10–20 days</td><td>Sea / Air Freight</td></tr>
+        <tr><td>South Asia</td><td>7–15 days</td><td>Sea / Air Freight</td></tr>
+        <tr><td>Other Destinations</td><td>On request</td><td>As negotiated</td></tr>
+      </tbody>
+    </table>
+    <br>
+    <div class="info-box">
+      <h4>📋 Documentation Provided</h4>
+      <p>Commercial Invoice · Packing List · Bill of Lading / Airway Bill · Certificate of Origin · Test Certificates (where applicable)</p>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

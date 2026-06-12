@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+{% block title %}{{ product.title }} – A Square Solutions{% endblock %}
+{% block extra_head %}
+<style>
+/* ═════════════════════════════════════════════════════════════════════════
+   PRODUCT SLIDESHOW - IMAGES FIT AUTOMATICALLY
+   Each image uses object-fit: cover to maintain aspect ratio while filling space
+═════════════════════════════════════════════════════════════════════════ */
+.product-slideshow {
+  position: relative;
+  width: 100%;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #f0f0f0;
+  aspect-ratio: 1;  /* Square display for products */
+}
+.product-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease-in-out;
+}
+.product-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;  /* Changed to contain for better product visibility */
+  object-position: center;
+  display: block;
+  padding: 20px;
+  box-sizing: border-box;
+  background: white;
+}
+.product-slide.active { opacity: 1; }
+.product-slide-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 7px;
+  z-index: 5;
+}
+.product-slide-dot {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.45);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.product-slide-dot.active { background: #fff; }
+.product-detail-img-box img {
+  width: 100%;
+  border-radius: 4px;
+  display: block;
+}
+</style>
+{% endblock %}
+{% block content %}
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{{ url_for('home') }}">Home</a> &rsaquo;
+      <a href="{{ url_for('products') }}">Products</a> &rsaquo;
+      <span class="current">{{ product.title }}</span>
+    </div>
+    <h2>{{ product.title }}</h2>
+    <p>{{ product.sub }}</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="grid-2">
+      <div class="product-detail-img-box">
+        {% if product.imgs %}
+        <div class="product-slideshow" id="prodSlideshow">
+          {% for imgfile in product.imgs %}
+          <div class="product-slide {% if loop.first %}active{% endif %}">
+            <img src="{{ url_for('static', filename='img/products/' + imgfile) }}"
+                 alt="{{ product.title }}"
+                 onerror="this.parentElement.style.display='none';">
+          </div>
+          {% endfor %}
+          {% if product.imgs|length > 1 %}
+          <div class="product-slide-dots">
+            {% for imgfile in product.imgs %}
+            <div class="product-slide-dot {% if loop.first %}active{% endif %}" onclick="goToProdSlide({{ loop.index0 }})"></div>
+            {% endfor %}
+          </div>
+          {% endif %}
+        </div>
+        {% else %}
+        <img src="{{ url_for('static', filename='img/products/' + product.img) }}"
+             alt="{{ product.title }}"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="detail-icon-fallback" style="display:none;">{{ product.icon }}</div>
+        {% endif %}
+      </div>
+      <div>
+        <h2 class="section-title">{{ product.title }}</h2>
+        <br>
+        <p style="color:var(--mid-grey);line-height:1.9;">{{ product.desc }}</p>
+        <br>
+        <ul class="detail-list">
+          {% for item in product['items'] %}
+          <li>{{ item }}</li>
+          {% endfor %}
+        </ul>
+        <br>
+        <a class="btn-submit" href="{{ url_for('contact') }}" style="display:inline-block;text-decoration:none;">Request a Quote</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+{% block extra_scripts %}
+{% if product.imgs and product.imgs|length > 1 %}
+<script>
+var prodCurrent = 0;
+var prodSlides = document.querySelectorAll('#prodSlideshow .product-slide');
+var prodDots   = document.querySelectorAll('#prodSlideshow .product-slide-dot');
+
+function goToProdSlide(n) {
+  prodSlides[prodCurrent].classList.remove('active');
+  prodDots[prodCurrent].classList.remove('active');
+  prodCurrent = n;
+  prodSlides[prodCurrent].classList.add('active');
+  prodDots[prodCurrent].classList.add('active');
+}
+
+setInterval(function() {
+  goToProdSlide((prodCurrent + 1) % prodSlides.length);
+}, 3500);
+</script>
+{% endif %}
+{% endblock %}

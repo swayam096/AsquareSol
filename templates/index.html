@@ -1,0 +1,195 @@
+{% extends "base.html" %}
+{% block title %}A Square Solutions – All MEP Solutions in A Square{% endblock %}
+{% block extra_head %}
+<style>
+/* ── HERO SLIDESHOW ── */
+.hero {
+  position: relative;
+  color: white;
+  padding: 0;
+  text-align: center;
+  overflow: hidden;
+  height: 480px;
+}
+.hero-slides {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.2s ease-in-out;
+}
+.hero-slide.active { opacity: 1; }
+/* ═════════════════════════════════════════════════════════════════════════
+   HERO SLIDESHOW IMAGE SETUP - REPLACE WITH YOUR PHOTOS
+   
+   ✏️ HOW TO ADD YOUR PHOTOS:
+   1. Add your 5 new photos to: static/img/hero/
+      Suggested filenames: photo1.jpg, photo2.jpg, photo3.jpg, photo4.jpg, photo5.jpg
+   
+   2. Replace the image filenames below (keep the URL structure the same)
+      Example: 'img/products/switchgear.jpg' → 'img/hero/photo1.jpg'
+   
+   3. Images will auto-scale to cover the banner (aspect ratio doesn't matter)
+═════════════════════════════════════════════════════════════════════════ */
+
+.hero-slide-1 { background-image: linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)), url("{{ url_for('static', filename='img/hero/photo1.jpg') }}"); }
+.hero-slide-2 { background-image: linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)), url("{{ url_for('static', filename='img/hero/photo2.jpg') }}"); }
+.hero-slide-3 { background-image: linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)), url("{{ url_for('static', filename='img/hero/photo3.jpg') }}"); }
+.hero-slide-4 { background-image: linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)), url("{{ url_for('static', filename='img/hero/photo4.jpg') }}"); }
+.hero-slide-5 { background-image: linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.55)), url("{{ url_for('static', filename='img/hero/photo5.jpg') }}"); }
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 110px 20px 80px;
+}
+.hero h2 { font-family: var(--font-main); font-size: 48px; font-weight: normal; line-height: 1.1; margin-bottom: 16px; }
+.hero h2 span { color: #ff6666; }
+.hero p { font-size: 18px; opacity: 0.9; margin-bottom: 32px; max-width: 600px; margin-left: auto; margin-right: auto; }
+.hero-dots {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+.hero-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.hero-dot.active { background: white; }
+</style>
+{% endblock %}
+{% block content %}
+
+<!-- HERO SLIDESHOW -->
+<div class="hero">
+  <div class="hero-slides">
+    <div class="hero-slide hero-slide-1 active"></div>
+    <div class="hero-slide hero-slide-2"></div>
+    <div class="hero-slide hero-slide-3"></div>
+    <div class="hero-slide hero-slide-4"></div>
+    <div class="hero-slide hero-slide-5"></div>
+  </div>
+  <div class="hero-content">
+    <h2>All MEP Solutions<br><span>in A Square</span></h2>
+    <p>Your trusted partner for Electrical, Mechanical &amp; Plumbing construction materials, equipment trading and services — worldwide.</p>
+    <a class="btn-hero" href="{{ url_for('products') }}">Explore Products</a>
+    <a class="btn-hero outline" href="{{ url_for('contact') }}">Get a Quote</a>
+  </div>
+  <div class="hero-dots">
+    <div class="hero-dot active" onclick="goToSlide(0)"></div>
+    <div class="hero-dot" onclick="goToSlide(1)"></div>
+    <div class="hero-dot" onclick="goToSlide(2)"></div>
+    <div class="hero-dot" onclick="goToSlide(3)"></div>
+    <div class="hero-dot" onclick="goToSlide(4)"></div>
+  </div>
+</div>
+
+
+
+<!-- WHY CHOOSE US -->
+<div class="section">
+  <div class="container">
+    <h2 class="section-title">Why Choose A Square Solutions</h2>
+    <p class="lead">A young, dynamic company built on global procurement expertise — driving down costs, assuring quality, and exceeding expectations.</p>
+    <div class="grid-3">
+      <div class="card"><div class="card-icon">🌍</div><h3>Global Procurement</h3><p>Comprehensive global supply solutions working with the biggest manufacturers and authorised distributors worldwide.</p></div>
+      <div class="card"><div class="card-icon">⚡</div><h3>Full MEP Scope</h3><p>Electrical, Mechanical and Plumbing — every product category your project needs, under one roof.</p></div>
+      <div class="card"><div class="card-icon">✅</div><h3>Assured Quality</h3><p>We only supply from trusted, leading-brand manufacturers to ensure compliance with international standards.</p></div>
+      <div class="card"><div class="card-icon">💡</div><h3>Expert Team</h3><p>Technically skilled and highly dedicated personnel working cohesively to deliver value-added solutions.</p></div>
+      <div class="card"><div class="card-icon">💰</div><h3>Competitive Pricing</h3><p>Our procurement strength allows us to offer the best value for money without compromising on quality.</p></div>
+      <div class="card"><div class="card-icon">🤝</div><h3>Trusted Partnerships</h3><p>Sustainable business relationships built over years of excellence, professionalism and client commitment.</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div><div class="stat-num">20+</div><div class="stat-label">Brands Carried</div></div>
+    <div><div class="stat-num">500+</div><div class="stat-label">Products Available</div></div>
+    <div><div class="stat-num">2</div><div class="stat-label">Countries Operating</div></div>
+    <div><div class="stat-num">100%</div><div class="stat-label">Quality Assured</div></div>
+  </div>
+</div>
+
+<!-- FEATURED PRODUCTS -->
+<div class="section section-grey">
+  <div class="container">
+    <h2 class="section-title center">Our Product Categories</h2>
+    <br>
+    <div class="grid-4">
+      {% for slug, p in featured_products.items() %}
+      <a href="{{ url_for('product_detail', slug=slug) }}" class="img-card">
+        <div class="img-card-img">
+          <img src="{{ url_for('static', filename='img/products/' + p.img) }}"
+               alt="{{ p.title }}"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
+          <span class="img-card-icon-fallback" style="display:none;">{{ p.icon }}</span>
+        </div>
+        <div class="img-card-body">
+          <h4>{{ p.title }}</h4>
+          <p>{{ p.sub }}</p>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<!-- ALL BRANDS -->
+<div class="section">
+  <div class="container">
+    <h2 class="section-title center">Trusted Brands We Carry</h2>
+    <p style="text-align:center;color:var(--mid-grey);margin-bottom:32px;">Click any brand to learn more about their products</p>
+    <div class="brands-grid">
+      {% for slug, b in brands.items() %}
+      <a href="{{ url_for('brand_detail', slug=slug) }}" class="brand-logo-card">
+        <div class="brand-logo-img-wrap">
+          <img src="{{ url_for('static', filename='img/brands/' + b.img) }}"
+               alt="{{ b.name }}"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="brand-logo-fallback" style="display:none;color:{{ b.color }};">{{ b.name }}</div>
+        </div>
+        <div class="brand-logo-card-name">{{ b.name }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+{% block extra_scripts %}
+<script>
+// Hero slideshow
+var currentSlide = 0;
+var slides = document.querySelectorAll('.hero-slide');
+var dots = document.querySelectorAll('.hero-dot');
+
+function goToSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = n;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+
+setInterval(function() {
+  goToSlide((currentSlide + 1) % slides.length);
+}, 4000);
+</script>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Brands – A Square Solutions{% endblock %}
+{% block content %}
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{{ url_for('home') }}">Home</a> &rsaquo; <span class="current">Brands</span>
+    </div>
+    <h2>Our Brands</h2>
+    <p>We are authorised distributors and partners of world-leading manufacturers.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="brands-grid">
+      {% for slug, b in brands.items() %}
+      <a href="{{ url_for('brand_detail', slug=slug) }}" class="brand-logo-card">
+        <div class="brand-logo-img-wrap">
+          <img src="{{ url_for('static', filename='img/brands/' + b.img) }}"
+               alt="{{ b.name }}"
+               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+          <div class="brand-logo-fallback" style="display:none;color:{{ b.color }};">{{ b.name }}</div>
+        </div>
+        <div class="brand-logo-card-name">{{ b.name }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}

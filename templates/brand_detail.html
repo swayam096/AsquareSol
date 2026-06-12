@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}{{ brand.name }} – A Square Solutions{% endblock %}
+{% block content %}
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{{ url_for('home') }}">Home</a> &rsaquo;
+      <a href="{{ url_for('brands') }}">Brands</a> &rsaquo;
+      <span class="current">{{ brand.name }}</span>
+    </div>
+    <h2>{{ brand.name }}</h2>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="grid-2">
+      <div class="brand-detail-logo-box">
+        <img src="{{ url_for('static', filename='img/brands/' + brand.img) }}"
+             alt="{{ brand.name }}"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+        <div class="brand-detail-logo-fallback" style="display:none;color:{{ brand.color }};">{{ brand.name }}</div>
+      </div>
+      <div>
+        <h2 class="section-title">{{ brand.name }}</h2>
+        <br>
+        <p style="color:var(--mid-grey);line-height:1.9;">{{ brand.desc }}</p>
+        <br>
+        <p style="color:var(--mid-grey);"><strong>Key Products:</strong> {{ brand.products }}</p>
+        <br>
+        <a class="btn-submit" href="{{ url_for('contact') }}" style="display:inline-block;text-decoration:none;">Enquire About This Brand</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

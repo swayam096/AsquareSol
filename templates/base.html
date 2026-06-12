@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}A Square Solutions – All MEP Solutions in A Square{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="inner">
+    <span>📞 <a href="tel:+919321556059" style="color:#ccc;text-decoration:none;">+91 9321556059</a>
+      &nbsp;|&nbsp;
+      <a href="https://wa.me/919321556059" target="_blank" style="color:#25D366;text-decoration:none;">💬 WhatsApp</a>
+    </span>
+    <span>✉ <a href="mailto:info@asquaresol.com" style="color:#ccc;text-decoration:none;">info@asquaresol.com</a></span>
+    <a href="{{ url_for('contact') }}" style="text-decoration:underline; color:#ff6666;">Product Enquiry →</a>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="{{ url_for('home') }}" class="logo-wrap">
+      <div class="logo-box"><span>A</span></div>
+      <div class="logo-text">
+        <h1>A SQUARE<br>SOLUTIONS</h1>
+        <p>All MEP Solutions in A Square</p>
+      </div>
+    </a>
+    <nav id="main-nav">
+      <ul>
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li>
+          <span onclick="window.location='{{ url_for('products') }}'">Products ▾</span>
+          <div class="dropdown">
+            <a href="{{ url_for('product_detail', slug='cables-wires') }}">Cables &amp; Wires</a>
+            <a href="{{ url_for('product_detail', slug='light-fittings') }}">Light Fittings &amp; Luminaires</a>
+            <a href="{{ url_for('product_detail', slug='wiring-accessories') }}">Wiring Accessories</a>
+            <a href="{{ url_for('product_detail', slug='cable-management') }}">Cable Management</a>
+            <a href="{{ url_for('product_detail', slug='switchgear') }}">Switchgear Distribution</a>
+            <a href="{{ url_for('product_detail', slug='circuit-protection') }}">Circuit Protection</a>
+            <a href="{{ url_for('product_detail', slug='motor-controls') }}">Motor Controls &amp; Starters</a>
+            <a href="{{ url_for('product_detail', slug='power-protection') }}">Power Protection</a>
+            <a href="{{ url_for('product_detail', slug='lightning-protection') }}">Lightning Protection</a>
+            <a href="{{ url_for('product_detail', slug='security-fire') }}">Security &amp; Fire Alarms</a>
+            <a href="{{ url_for('product_detail', slug='ventilation') }}">Ventilation &amp; Fans</a>
+            <a href="{{ url_for('product_detail', slug='generators') }}">Generators</a>
+            <a href="{{ url_for('product_detail', slug='bespoke') }}">Bespoke Requirements</a>
+          </div>
+        </li>
+        <li>
+          <span onclick="window.location='{{ url_for('brands') }}'">Brands ▾</span>
+          <div class="dropdown">
+            <a href="{{ url_for('brand_detail', slug='schneider') }}">Schneider Electric</a>
+            <a href="{{ url_for('brand_detail', slug='siemens') }}">Siemens</a>
+            <a href="{{ url_for('brand_detail', slug='abb') }}">ABB</a>
+            <a href="{{ url_for('brand_detail', slug='cs-electric') }}">C&amp;S Electric</a>
+            <a href="{{ url_for('brand_detail', slug='kei') }}">KEI Wires &amp; Cables</a>
+            <a href="{{ url_for('brand_detail', slug='eaton') }}">Eaton</a>
+            <a href="{{ url_for('brand_detail', slug='bajaj') }}">Bajaj Electricals</a>
+            <a href="{{ url_for('brand_detail', slug='havells') }}">Havells</a>
+            <a href="{{ url_for('brand_detail', slug='raychem') }}">Raychem (TE Connectivity)</a>
+            <a href="{{ url_for('brand_detail', slug='philips') }}">Philips Lighting</a>
+            <a href="{{ url_for('brand_detail', slug='ravin') }}">Ravin Cables</a>
+            <a href="{{ url_for('brand_detail', slug='anchor') }}">Anchor by Panasonic</a>
+            <a href="{{ url_for('brand_detail', slug='lauritz-knudsen') }}">Lauritz Knudsen</a>
+            <a href="{{ url_for('brand_detail', slug='norisys') }}">Norisys Switches</a>
+            <a href="{{ url_for('brand_detail', slug='ultra-cab') }}">Ultra Cab</a>
+            <a href="{{ url_for('brand_detail', slug='emerson') }}">Emerson</a>
+            <a href="{{ url_for('brand_detail', slug='abc-transformers') }}">ABC Transformers</a>
+            <a href="{{ url_for('brand_detail', slug='sahara-transformers') }}">Sahara Transformers</a>
+            <a href="{{ url_for('brand_detail', slug='upshine') }}">Upshine Lighting</a>
+            <a href="{{ url_for('brand_detail', slug='passun') }}">Passun Lighting</a>
+            <a href="{{ url_for('brand_detail', slug='enrich') }}">Enrich</a>
+            <a href="{{ url_for('brand_detail', slug='joint-mask') }}">Joint Mask Company</a>
+            <a href="{{ url_for('brand_detail', slug='remedies-earthing') }}">Remedies Earthing Company</a>
+            <a href="{{ url_for('brand_detail', slug='bhartia-bch') }}">Bhartia BCH</a>
+            <a href="{{ url_for('brand_detail', slug='fcg') }}">FCG</a>
+          </div>
+        </li>
+        <li><a href="{{ url_for('customer_service') }}">Customer Service</a></li>
+        <li><a href="{{ url_for('about') }}">About</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</header>
+
+<!-- PAGE CONTENT -->
+{% block content %}{% endblock %}
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-logo-wrap">
+        <div class="footer-logo-box"><span>A</span></div>
+        <div>
+          <div class="footer-logo-name">A SQUARE SOLUTIONS</div>
+          <div class="footer-logo-tagline">All MEP Solutions in A Square</div>
+        </div>
+      </div>
+      <p>A young and dynamic company specialised in Electrical, Mechanical and Plumbing construction material, equipment trading and services — globally.</p>
+      <br>
+      <div class="contact-detail">
+        <strong>📞</strong>
+        <span><a href="tel:+919321556059" style="color:rgba(255,255,255,0.65);text-decoration:none;">+91 9321556059</a></span>
+      </div>
+      <div class="contact-detail">
+        <strong>💬</strong>
+        <span><a href="https://wa.me/919321556059" target="_blank" style="color:#25D366;text-decoration:none;">WhatsApp Us</a></span>
+      </div>
+      <div class="contact-detail">
+        <strong>✉</strong>
+        <span><a href="mailto:info@asquaresol.com" style="color:rgba(255,255,255,0.65);text-decoration:none;">info@asquaresol.com</a></span>
+      </div>
+      <div class="contact-detail"><strong>📍</strong><span>Dombivali, Thane, Maharashtra – India</span></div>
+    </div>
+    <div class="footer-col">
+      <h5>Products</h5>
+      <ul>
+        <li><a href="{{ url_for('product_detail', slug='cables-wires') }}">Cables &amp; Wires</a></li>
+        <li><a href="{{ url_for('product_detail', slug='light-fittings') }}">Light Fittings</a></li>
+        <li><a href="{{ url_for('product_detail', slug='switchgear') }}">Switchgear</a></li>
+        <li><a href="{{ url_for('product_detail', slug='cable-management') }}">Cable Management</a></li>
+        <li><a href="{{ url_for('product_detail', slug='power-protection') }}">Power Protection</a></li>
+        <li><a href="{{ url_for('product_detail', slug='motor-controls') }}">Motors &amp; Starters</a></li>
+        <li><a href="{{ url_for('product_detail', slug='security-fire') }}">Security &amp; Fire</a></li>
+        <li><a href="{{ url_for('product_detail', slug='bespoke') }}">Bespoke Requirements</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Brands</h5>
+      <ul>
+        <li><a href="{{ url_for('brand_detail', slug='schneider') }}">Schneider Electric</a></li>
+        <li><a href="{{ url_for('brand_detail', slug='siemens') }}">Siemens</a></li>
+        <li><a href="{{ url_for('brand_detail', slug='abb') }}">ABB</a></li>
+        <li><a href="{{ url_for('brand_detail', slug='havells') }}">Havells</a></li>
+        <li><a href="{{ url_for('brand_detail', slug='philips') }}">Philips Lighting</a></li>
+        <li><a href="{{ url_for('brand_detail', slug='eaton') }}">Eaton</a></li>
+        <li><a href="{{ url_for('brand_detail', slug='kei') }}">KEI Cables</a></li>
+        <li><a href="{{ url_for('brands') }}">All Brands →</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="{{ url_for('about') }}">About Us</a></li>
+        <li><a href="{{ url_for('customer_service') }}">Customer Service</a></li>
+        <li><a href="{{ url_for('contact') }}">Contact Us</a></li>
+      </ul>
+      <br>
+      <h5>Registered</h5>
+      <p style="font-size:12px;">GSTIN: 27AFOPJ2138M1Z2<br>IEC: AFOPJ2138M</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 A Square Solutions. All rights reserved.</span>
+    <span class="footer-bottom-tagline">Delivering Results, Exceeding Expectations.</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOATING BUTTON -->
+<a href="https://wa.me/919321556059" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="30" height="30" fill="white">
+    <path d="M16 0C7.163 0 0 7.163 0 16c0 2.822.736 5.477 2.027 7.788L0 32l8.424-2.01A15.93 15.93 0 0016 32c8.837 0 16-7.163 16-16S24.837 0 16 0zm0 29.333a13.27 13.27 0 01-6.763-1.845l-.485-.289-5.003 1.194 1.216-4.867-.317-.499A13.265 13.265 0 012.667 16C2.667 8.636 8.636 2.667 16 2.667S29.333 8.636 29.333 16 23.364 29.333 16 29.333zm7.27-9.878c-.398-.199-2.354-1.162-2.72-1.294-.366-.133-.632-.199-.898.199-.266.397-1.031 1.294-1.264 1.56-.233.265-.465.298-.863.1-.398-.199-1.681-.62-3.202-1.977-1.183-1.056-1.981-2.36-2.214-2.758-.233-.398-.025-.613.175-.811.18-.178.398-.465.597-.698.199-.232.266-.398.398-.664.133-.266.067-.498-.033-.697-.1-.199-.898-2.165-1.23-2.963-.324-.779-.653-.673-.898-.685l-.765-.013c-.266 0-.697.1-1.063.498-.366.399-1.396 1.363-1.396 3.329 0 1.965 1.43 3.863 1.629 4.129.199.266 2.815 4.298 6.822 6.028.953.412 1.697.658 2.277.842.957.305 1.828.262 2.516.159.767-.114 2.354-.962 2.687-1.891.333-.929.333-1.726.233-1.891-.1-.166-.366-.266-.764-.465z"/>
+  </svg>
+</a>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

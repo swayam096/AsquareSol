@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Service – A Square Solutions{% endblock %}
+
+{% block content %}
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{{ url_for('home') }}">Home</a> &rsaquo; <span class="current">Customer Service</span>
+    </div>
+    <h2>Customer Service</h2>
+    <p>We're here to help at every step of your journey with us.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="grid-2">
+      <div>
+        <h2 class="section-title">How We Support You</h2>
+        <br>
+        <p style="color:var(--mid-grey);">At A Square Solutions, we offer a high level of client support at every stage of the process — from initial enquiry and product specification through to delivery and after-sales.</p>
+        <br>
+        <div class="info-box">
+          <h4>🔍 Product Enquiries</h4>
+          <p>Our technical team is available to help you identify the right product for your application. Contact us with your specifications and we'll advise accordingly.</p>
+        </div>
+        <div class="info-box">
+          <h4>📦 Order Tracking</h4>
+          <p>Once your order is placed, we keep you informed throughout the procurement and shipping process. You'll receive regular updates on your order status.</p>
+        </div>
+        <div class="info-box">
+          <h4>🛠️ Technical Support</h4>
+          <p>Our team of technically skilled personnel can provide guidance on product selection, installation requirements and compliance with international standards.</p>
+        </div>
+        <div class="info-box">
+          <h4>🔁 Returns &amp; Replacements</h4>
+          <p>In the rare event of a product issue, we work quickly to resolve it. Contact us within 7 days of receipt to raise a return or replacement request.</p>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-title">Our Commitment</h2>
+        <br>
+        <p style="color:var(--mid-grey);">We live by our service commitment: <strong>Delivering Results, Exceeding Expectations.</strong></p>
+        <br>
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-icon">⏱️</div>
+          <h3>Prompt Response</h3>
+          <p>We aim to respond to all enquiries within 24 hours during business days.</p>
+        </div>
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-icon">🎯</div>
+          <h3>Accurate Quotations</h3>
+          <p>We provide detailed, accurate quotations with full product specifications and lead times clearly stated.</p>
+        </div>
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-icon">🌐</div>
+          <h3>Global Experience</h3>
+          <p>With operations across India, Africa and beyond, we understand the logistical complexities of international procurement.</p>
+        </div>
+        <br>
+        <h3 style="font-family:var(--font-main);color:var(--red);margin-bottom:16px;">Get in Touch</h3>
+        <p style="color:var(--mid-grey);">📞 +91 9004556059 / +254 700760501<br>✉ info.asquaresolutions@gmail.com<br><br>Mon – Sat: 9:00 AM – 6:00 PM IST</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

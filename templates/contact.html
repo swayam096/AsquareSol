@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}Contact Us – A Square Solutions{% endblock %}
+{% block content %}
+
+<div class="page-hero">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="{{ url_for('home') }}">Home</a> &rsaquo; <span class="current">Contact Us</span>
+    </div>
+    <h2>Contact Us</h2>
+    <p>Get in touch for product enquiries, quotations or any general questions.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="container">
+    <div class="grid-2">
+      <div>
+        <h2 class="section-title">Send an Enquiry</h2>
+        <br>
+        <div id="form-success" class="alert-success" style="display:none;"></div>
+        <form id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="name">Full Name *</label>
+            <input type="text" id="name" name="name" placeholder="Your full name" required>
+          </div>
+          <div class="form-group">
+            <label for="company">Company Name</label>
+            <input type="text" id="company" name="company" placeholder="Your company">
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" name="email" placeholder="you@company.com" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 00000 00000">
+          </div>
+          <div class="form-group">
+            <label for="interest">Product Interest</label>
+            <select id="interest" name="interest">
+              <option value="">-- Select a category --</option>
+              <option>Cables &amp; Wires</option>
+              <option>Switchgear &amp; Distribution</option>
+              <option>Luminaires &amp; Lighting</option>
+              <option>Solar Systems</option>
+              <option>UPS / AVR / Inverters</option>
+              <option>Motors &amp; Starters</option>
+              <option>Security &amp; Fire Alarms</option>
+              <option>Mechanical &amp; Plumbing</option>
+              <option>Other / Multiple</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Message *</label>
+            <textarea id="message" name="message" placeholder="Please describe your requirements, quantities and any specific brands or specifications…" required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send Enquiry</button>
+        </form>
+      </div>
+
+      <div>
+        <h2 class="section-title">Our Details</h2>
+        <br>
+        <div class="info-box">
+          <h4>📍 Registered Office</h4>
+          <p>N203, Casa Adriana, Downtown,<br>Palava Phase II, Khoni Gaon,<br>Dombivali 421204, Thane,<br>Maharashtra – India</p>
+        </div>
+        <div class="info-box">
+          <h4>📞 Phone</h4>
+          <p><a href="tel:+919321556059" style="color:var(--mid-grey);text-decoration:none;font-weight:600;">+91 9321556059</a> (India)</p>
+        </div>
+        <div class="info-box">
+          <h4>💬 WhatsApp</h4>
+          <p><a href="https://wa.me/919321556059" target="_blank" style="color:#25D366;font-weight:600;text-decoration:none;">+91 9321556059 — Chat on WhatsApp →</a></p>
+        </div>
+        <div class="info-box">
+          <h4>✉ Email</h4>
+          <p><a href="mailto:info@asquaresol.com" style="color:var(--red);text-decoration:none;font-weight:600;">info@asquaresol.com</a></p>
+        </div>
+        <div class="info-box">
+          <h4>🕐 Business Hours</h4>
+          <p>Monday – Saturday: 9:00 AM – 6:00 PM IST<br>Sunday: Closed</p>
+        </div>
+        <div class="info-box">
+          <h4>🏛️ Registration Details</h4>
+          <p>GSTIN: 27AFOPJ2138M1Z2<br>IEC: AFOPJ2138M</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
