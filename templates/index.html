@@ -85,8 +85,8 @@
     <div class="hero-slide hero-slide-5"></div>
   </div>
   <div class="hero-content">
-    <h2>All MEP Solutions<br><span>in A Square</span></h2>
-    <p>Your trusted partner for Electrical, Mechanical &amp; Plumbing construction materials, equipment trading and services — worldwide.</p>
+    <h2 style="color:#ff3333;">A Square Solutions</h2>
+    <p>Your trusted partner for Electrical, Mechanical, Plumbing and construction materials, equipment trading and services — worldwide.</p>
     <a class="btn-hero" href="{{ url_for('products') }}">Explore Products</a>
     <a class="btn-hero outline" href="{{ url_for('contact') }}">Get a Quote</a>
   </div>
@@ -127,48 +127,35 @@
   </div>
 </div>
 
-<!-- FEATURED PRODUCTS -->
+<!-- PRODUCT RANGE SHOWCASE -->
 <div class="section section-grey">
-  <div class="container">
-    <h2 class="section-title center">Our Product Categories</h2>
-    <br>
-    <div class="grid-4">
-      {% for slug, p in featured_products.items() %}
-      <a href="{{ url_for('product_detail', slug=slug) }}" class="img-card">
-        <div class="img-card-img">
-          <img src="{{ url_for('static', filename='img/products/' + p.img) }}"
-               alt="{{ p.title }}"
-               onerror="this.style.display='none';this.nextElementSibling.style.display='block';">
-          <span class="img-card-icon-fallback" style="display:none;">{{ p.icon }}</span>
-        </div>
-        <div class="img-card-body">
-          <h4>{{ p.title }}</h4>
-          <p>{{ p.sub }}</p>
-        </div>
-      </a>
-      {% endfor %}
+  <div class="container showcase">
+    <!-- ✏️ REPLACE IMAGE: drop your product-range photo at static/img/showcase/product-range.jpg -->
+    <div class="showcase-img-box">
+      <img src="{{ url_for('static', filename='img/showcase/product-range.jpg') }}"
+           alt="Product Range"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="showcase-img-placeholder" style="display:none;">Add your product range photo at<br><code>static/img/showcase/product-range.jpg</code></div>
     </div>
+    <h2 class="section-title center">Product Range</h2>
+    <p class="lead" style="margin-left:auto;margin-right:auto;">We supply a comprehensive range of electrical, mechanical and plumbing products. Many are available from stock and can be delivered quickly, anywhere in the world.</p>
+    <a class="btn-hero" style="background:var(--red);color:white;" href="{{ url_for('products') }}">View Products</a>
   </div>
 </div>
 
-<!-- ALL BRANDS -->
+<!-- BRANDS SHOWCASE -->
 <div class="section">
-  <div class="container">
-    <h2 class="section-title center">Trusted Brands We Carry</h2>
-    <p style="text-align:center;color:var(--mid-grey);margin-bottom:32px;">Click any brand to learn more about their products</p>
-    <div class="brands-grid">
-      {% for slug, b in brands.items() %}
-      <a href="{{ url_for('brand_detail', slug=slug) }}" class="brand-logo-card">
-        <div class="brand-logo-img-wrap">
-          <img src="{{ url_for('static', filename='img/brands/' + b.img) }}"
-               alt="{{ b.name }}"
-               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-          <div class="brand-logo-fallback" style="display:none;color:{{ b.color }};">{{ b.name }}</div>
-        </div>
-        <div class="brand-logo-card-name">{{ b.name }}</div>
-      </a>
-      {% endfor %}
+  <div class="container showcase">
+    <!-- ✏️ REPLACE IMAGE: drop your brands collage photo at static/img/showcase/brands.jpg -->
+    <div class="showcase-img-box">
+      <img src="{{ url_for('static', filename='img/showcase/brands.jpg') }}"
+           alt="Leading Electrical Brands"
+           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+      <div class="showcase-img-placeholder" style="display:none;">Add your brands collage photo at<br><code>static/img/showcase/brands.jpg</code></div>
     </div>
+    <h2 class="section-title center">Leading Electrical Brands</h2>
+    <p class="lead" style="margin-left:auto;margin-right:auto;">A Square Solutions only supplies products from leading manufacturers like Schneider, ABB, Philips and Raychem, so you can be confident they have been manufactured to the highest standards.</p>
+    <a class="btn-hero" style="background:var(--red);color:white;" href="{{ url_for('brands') }}">View Brands</a>
   </div>
 </div>
 

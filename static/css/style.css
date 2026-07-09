@@ -74,6 +74,7 @@ header {
   flex-shrink: 0;
 }
 .logo-box span { color: white; font-size: 22px; font-weight: bold; font-family: var(--font-main); }
+.logo-img { height: 52px; width: auto; max-width: 200px; object-fit: contain; flex-shrink: 0; }
 .logo-text h1 { font-family: var(--font-main); font-size: 20px; color: var(--red); line-height: 1.1; letter-spacing: 1px; }
 .logo-text p { font-size: 10px; color: var(--mid-grey); letter-spacing: 0.5px; }
 
@@ -200,13 +201,27 @@ nav ul li:hover .dropdown { display: block; }
 .card {
   background: white;
   border: 1px solid var(--border);
-  padding: 28px;
+  padding: 36px 32px;
   transition: box-shadow 0.2s, transform 0.2s;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 250px;
 }
-.card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.10); transform: translateY(-2px); }
-.card-icon { font-size: 36px; margin-bottom: 14px; }
-.card h3 { font-family: var(--font-main); font-size: 17px; color: var(--black); margin-bottom: 8px; }
-.card p { font-size: 13.5px; color: var(--mid-grey); line-height: 1.6; }
+.card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.10); transform: translateY(-2px); border-color: var(--red); }
+.card-icon {
+  font-size: 36px;
+  margin-bottom: 18px;
+  width: 64px; height: 64px;
+  background: var(--light-grey);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.card h3 { font-family: var(--font-main); font-size: 22px; color: var(--black); margin-bottom: 12px; line-height: 1.3; }
+.card p { font-size: 16px; color: var(--mid-grey); line-height: 1.75; }
 
 /* product / brand image card */
 .img-card {
@@ -377,6 +392,7 @@ footer { background: var(--black); color: rgba(255,255,255,0.65); padding: 56px 
   flex-shrink: 0;
 }
 .footer-logo-box span { color: white; font-size: 18px; font-weight: bold; font-family: Georgia, serif; }
+.footer-logo-img { height: 42px; width: auto; max-width: 160px; object-fit: contain; flex-shrink: 0; }
 .footer-logo-name { font-family: Georgia, serif; font-size: 16px; color: white; letter-spacing: 1px; }
 .footer-logo-tagline { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.5px; }
 .footer-col h5 { color: white; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--red); display: inline-block; }
@@ -597,3 +613,37 @@ footer { background: var(--black); color: rgba(255,255,255,0.65); padding: 56px 
   .brands-grid { grid-template-columns: repeat(2, 1fr); }
   .whatsapp-float { bottom: 18px; right: 18px; width: 50px; height: 50px; }
 }
+
+/* ── SHOWCASE SECTION (image + heading + text + button) ── */
+.showcase {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto;
+}
+.showcase-img-box {
+  width: 100%;
+  max-width: 460px;
+  margin: 0 auto 36px;
+  aspect-ratio: 1 / 1;
+  background: var(--light-grey);
+  border: 1px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.showcase-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.showcase-img-placeholder {
+  color: var(--mid-grey);
+  font-size: 13px;
+  text-align: center;
+  padding: 20px;
+  line-height: 1.6;
+}
+.showcase h2 { justify-content: center; }
+.showcase .lead { max-width: 680px; margin-left: auto; margin-right: auto; font-size: 19px; line-height: 1.8; }

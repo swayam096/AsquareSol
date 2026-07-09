@@ -40,7 +40,7 @@ PRODUCTS = {
     },
     'cable-management': {
         'title': 'Cable Management & Accesories', 'icon': '🏗️',
-        'imgs': ['cable-trays.jpg', 'steel-trunking.jpg', 'pvc-trunking.jpg'],
+        'imgs': ['cable-trays.jpg', 'steel-trunking.jpg', 'pvc-trunking.jpg','cable-1.jpg','cable-2.jpg','cable-3.jpg','cable-4.jpg'],
         'img': 'cable-trays.jpg',
         'sub': 'Cable trays, conduits, steel & PVC trunking systems',
         'desc': 'Comprehensive cable management solutions including cable ladder, tray, steel trunking and PVC trunking systems for all types of building and infrastructure projects.',
@@ -48,7 +48,7 @@ PRODUCTS = {
     },
     'switchgear': {
         'title': 'Switchgear Distribution', 'icon': '⚙️', 
-        'imgs': ['switchgear.jpg', 'switchgear-2.jpg', 'switchgear-3.jpg'],
+        'imgs': ['switchgear.jpg', 'switchgear-2.jpg', 'switchgear-3.jpg', 'switchgear-4.jpg', 'switchgear-5.jpg', 'switchgear-6.jpg', 'switchgear-7.jpg', 'switchgear-8.jpg'],
         'img': 'switchgear.jpg',
         'sub': 'HT/LT switchgear, ACB, MCCB, MCB and VCB panels',
         'desc': 'Full range of switchgear and distribution equipment from leading global manufacturers for all voltage levels and applications.',
@@ -56,31 +56,31 @@ PRODUCTS = {
     },
     'circuit-protection': {
         'title': 'Circuit Protection', 'icon': '🛡️', 
-        'imgs': ['circuit-protection.jpg', 'circuit-protection-2.jpg', 'circuit-protection-3.jpg'],
+        'imgs': ['circuit-protection.jpg', 'circuit-protection-2.jpg', 'circuit-protection-3.jpg', 'circuit-protection-4.jpg', 'circuit-protection-5.jpg', 'circuit-protection-6.jpg', 'circuit-protection-7.jpg'],
         'img': 'circuit-protection.jpg',
         'sub': 'MCBs, RCCBs, fuses and surge protection',
         'desc': 'Comprehensive circuit protection solutions for all types of electrical installations, from domestic consumer units to industrial distribution systems.',
         'items': ['Miniature Circuit Breakers (MCB)', 'Residual Current Circuit Breakers (RCCB)', 'RCBO Combined Units', 'Consumer Units & Boards', 'Fuse Gear & Switch Fuses', 'HRC Fuses & Fuse Bases', 'Surge Protection Devices (SPD)', 'Overvoltage Protection', 'Phase Failure Relays', 'Earth Leakage Relays']
     },
-    'motor-controls': {
-        'title': 'Motor Controls & Starters', 'icon': '⚙️', 
-        'imgs': ['motor-controls.jpg', 'motor-controls-2.jpg', 'motor-controls-3.jpg'],
-        'img': 'motor-controls.jpg',
-        'sub': 'VFDs, soft starters, DOL and star-delta starters',
-        'desc': 'Full range of motor control equipment for efficient and reliable operation of industrial motors, from basic starters to advanced variable speed drives.',
-        'items': ['Variable Frequency Drives (VFD)', 'Soft Starters', 'DOL Starters', 'Star-Delta Starters', 'Auto-Transformer Starters', 'IEC General Purpose Induction Motors', 'IEC Two Speed Motors', 'Low and High Voltage Machinery Motors', 'Hazardous Area Application Motors', 'Motor Control Centres (MCC)', 'Contactors & Overload Relays']
+    'plumbing-accessories': {
+        'title': 'Plumbing Accessories', 'icon': '🚰',
+        'imgs': ['plumbing-accessories.jpg', 'plumbing-accessories-2.jpg', 'plumbing-accessories-3.jpg'],
+        'img': 'plumbing-accessories.jpg',
+        'sub': 'Pipes, fittings, valves and plumbing hardware for MEP projects',
+        'desc': 'A Square Solutions supplies a full range of plumbing pipes, fittings, valves and hardware for residential, commercial and industrial projects, sourced from trusted manufacturers to ensure durability and code compliance.',
+        'items': ['CPVC & PVC Pipes', 'GI & MS Pipes', 'Pipe Fittings & Couplers', 'Ball Valves & Gate Valves', 'Check & Non-Return Valves', 'Butterfly Valves', 'Solenoid Valves', 'Water Meters', 'Pressure Reducing Valves', 'Strainers & Filters', 'Flexible Hoses & Connectors', 'Water Tanks & Accessories', 'Sanitary Fittings', 'Pipe Clamps & Supports', 'Plumbing Sealants & Tapes']
     },
     'power-protection': {
         'title': 'Power Protection', 'icon': '🔋', 
-        'imgs': ['power-protection.jpg', 'power-protection-2.jpg', 'power-protection-3.jpg'],
+        'imgs': ['power-protection.jpg', 'power-protection-2.jpg', 'power-protection-3.jpg', 'power-protection-4.jpg', 'power-protection-5.jpg', 'power-protection-6.jpg', 'power-protection-7.jpg', 'power-protection-8.jpg'],
         'img': 'power-protection.jpg',
         'sub': 'UPS, AVR, inverters and battery solutions',
         'desc': 'Reliable power protection solutions ensuring continuity of critical operations, from small UPS units to large-scale data centre power protection systems.',
         'items': ['Uninterruptible Power Supplies (UPS)', 'Automatic Voltage Regulators (AVR)', '1-Phase & 3-Phase Inverters', 'Lead Acid Batteries', 'Lithium-Ion Batteries', 'Super Capacitor Battery Banks', 'Online UPS Systems', 'Offline UPS Systems', 'Generator Transfer Switches']
     },
     'lightning-protection': {
-        'title': 'Lightning Protection', 'icon': '⚡', 
-        'imgs': ['lightning-protection.jpg', 'lightning-protection-2.jpg', 'lightning-protection-3.jpg'],
+        'title': 'Lightning Protection & Earthing Accessories', 'icon': '⚡', 
+        'imgs': ['lightning-protection.jpg', 'lightning-protection-2.jpg', 'lightning-protection-3.jpg', 'lightning-protection-4.jpg', 'lightning-protection-5.jpg', 'lightning-protection-6.jpg', 'lightning-protection-7.jpg'],
         'img': 'lightning-protection.jpg',
         'sub': 'Complete earthing and lightning protection systems',
         'desc': 'Comprehensive lightning protection and earthing solutions to safeguard structures, equipment and personnel from lightning strikes and electrical surges.',
@@ -88,14 +88,14 @@ PRODUCTS = {
     },
     'security-fire': {
         'title': 'Security & Fire Alarms', 'icon': '🔒', 
-        'imgs': ['security-fire.jpg', 'security-fire-2.jpg', 'security-fire-3.jpg'],
+        'imgs': ['security-fire.jpg', 'security-fire-2.jpg', 'security-fire-3.jpg', 'security-fire-4.jpg', 'security-fire-5.jpg', 'security-fire-6.jpg', 'security-fire-7.jpg', 'security-fire-8.jpg'],
         'img': 'security-fire.jpg',
         'sub': 'CCTV, access control, fire detection and PA systems',
         'desc': 'Integrated security and fire safety solutions for commercial, industrial and residential properties, ensuring the protection of people and assets.',
         'items': ['CCTV Systems & Cameras', 'Access Control Systems', 'Intrusion Detection Systems', 'Fire Alarm Systems', 'Public Address (PA) Systems', 'EAS Anti-Theft Systems', 'Video Door Entry Systems', 'Perimeter Security Systems', 'Smoke & Heat Detectors']
     },
     'ventilation': {
-        'title': 'Ventilation & Fans', 'icon': '🌀', 
+        'title': 'Mechanical Equipment & Accessories', 'icon': '🌀', 
         'imgs': ['ventilation.jpg', 'ventilation-2.jpg', 'ventilation-3.jpg'],
         'img': 'ventilation.jpg',
         'sub': 'HVAC, fans, ducting and air movement solutions',
@@ -104,7 +104,7 @@ PRODUCTS = {
     },
     'generators': {
         'title': 'Generators', 'icon': '🔌', 
-        'imgs': ['generators.jpg', 'generators-2.jpg', 'generators-3.jpg'],
+        'imgs': ['generators.jpg', 'generators-2.jpg', 'generators-3.jpg', 'generators-4.jpg', 'generators-5.jpg', 'generators-6.jpg'],
         'img': 'generators.jpg',
         'sub': 'Diesel and gas generators for standby and prime power',
         'desc': 'Reliable power generation solutions for standby, prime and continuous power applications across a wide range of kVA ratings.',
@@ -152,7 +152,7 @@ BRANDS = {
 
 @app.route('/')
 def home():
-    featured_products = {k: PRODUCTS[k] for k in ['cables-wires', 'switchgear', 'light-fittings', 'cable-management', 'power-protection', 'motor-controls', 'security-fire', 'bespoke']}
+    featured_products = {k: PRODUCTS[k] for k in ['cables-wires', 'switchgear', 'light-fittings', 'plumbing-accessories', 'power-protection', 'cable-management', 'security-fire', 'bespoke']}
     return render_template('index.html', featured_products=featured_products, brands=BRANDS, phone=PHONE_DISPLAY, phone_raw=PHONE, whatsapp=WHATSAPP_NUM, email=CONTACT_EMAIL)
 
 @app.route('/products')
