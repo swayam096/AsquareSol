@@ -3,55 +3,99 @@
 {% block extra_head %}
 <style>
 /* ═════════════════════════════════════════════════════════════════════════
-   PRODUCT SLIDESHOW - IMAGES FIT AUTOMATICALLY
-   Each image uses object-fit: cover to maintain aspect ratio while filling space
+   PRODUCT GALLERY - big preview on the left, vertical thumbnail strip
+   Hovering a thumbnail swaps the main image. Broken/missing image files
+   are pre-checked in JS and never rendered, so no gray placeholder shows.
 ═════════════════════════════════════════════════════════════════════════ */
-.product-slideshow {
-  position: relative;
-  width: 100%;
-  border-radius: 4px;
+.product-gallery {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: transparent;
+}
+.gallery-main {
+  flex: 1;
+  aspect-ratio: 1;
   overflow: hidden;
-  background: #f0f0f0;
-  aspect-ratio: 1;  /* Square display for products */
+  border-radius: 4px;
+  background: #fff;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.product-slide {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.9s ease-in-out;
-}
-.product-slide img {
+.gallery-main img {
   width: 100%;
   height: 100%;
-  object-fit: contain;  /* Changed to contain for better product visibility */
+  object-fit: contain;
   object-position: center;
-  display: block;
-  padding: 20px;
+  padding: 16px;
   box-sizing: border-box;
-  background: white;
+  opacity: 0;
+  transition: opacity 0.25s ease;
 }
-.product-slide.active { opacity: 1; }
-.product-slide-dots {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
+.gallery-main img.loaded { opacity: 1; }
+
+.gallery-thumbs {
+  width: 76px;
+  max-height: 420px;
+  overflow-y: auto;
   display: flex;
-  gap: 7px;
-  z-index: 5;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
 }
-.product-slide-dot {
-  width: 9px; height: 9px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.45);
+.gallery-thumb {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
   cursor: pointer;
-  transition: background 0.3s;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  transition: border-color 0.15s;
+  display: block;
+  background: #fff;
 }
-.product-slide-dot.active { background: #fff; }
-.product-detail-img-box img {
+.gallery-thumb:hover, .gallery-thumb.active {
+  border-color: var(--red);
+}
+
+/* fallback: single static image when product has no imgs list */
+.product-detail-img-box > img {
   width: 100%;
   border-radius: 4px;
   display: block;
+}
+
+/* When the gallery is present, kill the container's own gray background
+   and forced min-height so no gray shows around/behind the images */
+.product-detail-img-box.has-gallery {
+  background: transparent;
+  min-height: 0;
+}
+
+/* Product description formatting - keeps line breaks and adds spacing
+   above numbered section headings so points don't run into each other */
+.product-desc {
+  color: var(--mid-grey);
+  line-height: 1.9;
+}
+.product-desc br {
+  content: "";
+  display: block;
+  margin-top: 0.4em;
+}
+
+@media (max-width: 600px) {
+  .product-gallery { flex-direction: column-reverse; }
+  .gallery-thumbs {
+    width: 100%;
+    max-height: none;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: visible;
+  }
+  .gallery-thumb { width: 64px; flex-shrink: 0; }
 }
 </style>
 {% endblock %}
@@ -72,23 +116,16 @@
 <div class="section">
   <div class="container">
     <div class="grid-2">
-      <div class="product-detail-img-box">
+      <div class="product-detail-img-box{% if product.imgs %} has-gallery{% endif %}">
         {% if product.imgs %}
-        <div class="product-slideshow" id="prodSlideshow">
-          {% for imgfile in product.imgs %}
-          <div class="product-slide {% if loop.first %}active{% endif %}">
-            <img src="{{ url_for('static', filename='img/products/' + imgfile) }}"
-                 alt="{{ product.title }}"
-                 onerror="this.parentElement.style.display='none';">
+        <div class="product-gallery"
+             id="prodGallery"
+             data-images='{{ product.imgs | tojson }}'
+             data-base="{{ url_for('static', filename='img/products/') }}">
+          <div class="gallery-main">
+            <img id="galleryMainImg" alt="{{ product.title }}">
           </div>
-          {% endfor %}
-          {% if product.imgs|length > 1 %}
-          <div class="product-slide-dots">
-            {% for imgfile in product.imgs %}
-            <div class="product-slide-dot {% if loop.first %}active{% endif %}" onclick="goToProdSlide({{ loop.index0 }})"></div>
-            {% endfor %}
-          </div>
-          {% endif %}
+          <div class="gallery-thumbs" id="galleryThumbs"></div>
         </div>
         {% else %}
         <img src="{{ url_for('static', filename='img/products/' + product.img) }}"
@@ -100,7 +137,7 @@
       <div>
         <h2 class="section-title">{{ product.title }}</h2>
         <br>
-        <p style="color:var(--mid-grey);line-height:1.9;">{{ product.desc }}</p>
+        <p class="product-desc">{{ product.desc | nl2br }}</p>
         <br>
         <ul class="detail-list">
           {% for item in product['items'] %}
@@ -116,23 +153,65 @@
 
 {% endblock %}
 {% block extra_scripts %}
-{% if product.imgs and product.imgs|length > 1 %}
+{% if product.imgs %}
 <script>
-var prodCurrent = 0;
-var prodSlides = document.querySelectorAll('#prodSlideshow .product-slide');
-var prodDots   = document.querySelectorAll('#prodSlideshow .product-slide-dot');
+(function () {
+  var gallery = document.getElementById('prodGallery');
+  if (!gallery) return;
 
-function goToProdSlide(n) {
-  prodSlides[prodCurrent].classList.remove('active');
-  prodDots[prodCurrent].classList.remove('active');
-  prodCurrent = n;
-  prodSlides[prodCurrent].classList.add('active');
-  prodDots[prodCurrent].classList.add('active');
-}
+  var base = gallery.dataset.base;
+  var files = JSON.parse(gallery.dataset.images || '[]');
+  var mainImg = document.getElementById('galleryMainImg');
+  var thumbsWrap = document.getElementById('galleryThumbs');
 
-setInterval(function() {
-  goToProdSlide((prodCurrent + 1) % prodSlides.length);
-}, 3500);
+  // Pre-check every image URL. Only files that actually load get added
+  // to the gallery, so a missing/misnamed file never shows a broken icon
+  // or a blank gray box.
+  var checks = files.map(function (f) {
+    var url = base + f;
+    return new Promise(function (resolve) {
+      var test = new Image();
+      test.onload = function () { resolve(url); };
+      test.onerror = function () { resolve(null); };
+      test.src = url;
+    });
+  });
+
+  Promise.all(checks).then(function (results) {
+    var valid = results.filter(Boolean);
+    if (valid.length === 0) {
+      // nothing loaded — hide the whole box so no empty gray square shows
+      gallery.closest('.product-detail-img-box').style.display = 'none';
+      return;
+    }
+
+    valid.forEach(function (url, i) {
+      var thumb = document.createElement('img');
+      thumb.src = url;
+      thumb.className = 'gallery-thumb' + (i === 0 ? ' active' : '');
+      thumb.alt = '';
+      thumb.addEventListener('mouseenter', function () {
+        setMain(url, thumb);
+      });
+      thumbsWrap.appendChild(thumb);
+    });
+
+    setMain(valid[0], thumbsWrap.firstChild);
+
+    // hide the thumbnail strip entirely if there's only one valid image
+    if (valid.length <= 1) thumbsWrap.style.display = 'none';
+  });
+
+  function setMain(url, activeThumb) {
+    mainImg.classList.remove('loaded');
+    mainImg.onload = function () { mainImg.classList.add('loaded'); };
+    mainImg.src = url;
+    document.querySelectorAll('#galleryThumbs .gallery-thumb').forEach(function (t) {
+      t.classList.remove('active');
+    });
+    if (activeThumb) activeThumb.classList.add('active');
+  }
+})();
 </script>
 {% endif %}
 {% endblock %}

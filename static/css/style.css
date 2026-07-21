@@ -63,9 +63,9 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 70px;
+  height: 110px;
 }
-.logo-wrap { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.logo-wrap { display: flex; align-items: center; gap: 12px; text-decoration: none; height: 100%; }
 .logo-box {
   width: 48px; height: 48px;
   background: var(--red);
@@ -74,7 +74,7 @@ header {
   flex-shrink: 0;
 }
 .logo-box span { color: white; font-size: 22px; font-weight: bold; font-family: var(--font-main); }
-.logo-img { height: 52px; width: auto; max-width: 200px; object-fit: contain; flex-shrink: 0; }
+.logo-img { height: 104px; width: auto; max-width: 420px; object-fit: contain; flex-shrink: 0; }
 .logo-text h1 { font-family: var(--font-main); font-size: 20px; color: var(--red); line-height: 1.1; letter-spacing: 1px; }
 .logo-text p { font-size: 10px; color: var(--mid-grey); letter-spacing: 0.5px; }
 
@@ -84,8 +84,8 @@ nav ul li { position: relative; }
 nav ul li a, nav ul li span {
   display: block;
   padding: 0 16px;
-  height: 70px;
-  line-height: 70px;
+  height: 110px;
+  line-height: 110px;
   font-size: 13.5px;
   font-weight: 600;
   color: var(--black);
@@ -103,7 +103,7 @@ nav ul li a.active { color: var(--red); }
 .dropdown {
   display: none;
   position: absolute;
-  top: 70px; left: 0;
+  top: 110px; left: 0;
   background: var(--white);
   border-top: 3px solid var(--red);
   min-width: 240px;
@@ -392,7 +392,7 @@ footer { background: var(--black); color: rgba(255,255,255,0.65); padding: 56px 
   flex-shrink: 0;
 }
 .footer-logo-box span { color: white; font-size: 18px; font-weight: bold; font-family: Georgia, serif; }
-.footer-logo-img { height: 42px; width: auto; max-width: 160px; object-fit: contain; flex-shrink: 0; }
+.footer-logo-img { height: 78px; width: auto; max-width: 320px; object-fit: contain; flex-shrink: 0; }
 .footer-logo-name { font-family: Georgia, serif; font-size: 16px; color: white; letter-spacing: 1px; }
 .footer-logo-tagline { font-size: 10px; color: rgba(255,255,255,0.4); letter-spacing: 0.5px; }
 .footer-col h5 { color: white; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid var(--red); display: inline-block; }
@@ -436,7 +436,7 @@ footer { background: var(--black); color: rgba(255,255,255,0.65); padding: 56px 
     display: flex;
     flex-direction: column;
     position: absolute;
-    top: 70px; left: 0; right: 0;
+    top: 110px; left: 0; right: 0;
     background: white;
     border-top: 3px solid var(--red);
     box-shadow: 0 8px 20px rgba(0,0,0,0.1);
@@ -647,3 +647,81 @@ footer { background: var(--black); color: rgba(255,255,255,0.65); padding: 56px 
 }
 .showcase h2 { justify-content: center; }
 .showcase .lead { max-width: 680px; margin-left: auto; margin-right: auto; font-size: 19px; line-height: 1.8; }
+
+/* ═════════════════════════════════════════════════════════════════════════
+   PRODUCT GALLERY - big preview on the left, vertical thumbnail strip
+   Hovering a thumbnail swaps the main image. Broken/missing image files
+   are pre-checked in JS and never rendered, so no gray placeholder shows.
+   (These rules also live inline in product_detail.html's extra_head block;
+   kept here too so the gallery still looks right if that block is ever
+   trimmed. Safe to keep in both places — duplicate selectors just cascade.)
+═════════════════════════════════════════════════════════════════════════ */
+.product-gallery {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: transparent;
+}
+.gallery-main {
+  flex: 1;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #fff;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.gallery-main img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  padding: 16px;
+  box-sizing: border-box;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.gallery-main img.loaded { opacity: 1; }
+
+.gallery-thumbs {
+  width: 76px;
+  max-height: 420px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.gallery-thumb {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  cursor: pointer;
+  border-radius: 4px;
+  border: 2px solid transparent;
+  transition: border-color 0.15s;
+  display: block;
+  background: #fff;
+}
+.gallery-thumb:hover, .gallery-thumb.active {
+  border-color: var(--red);
+}
+
+.product-detail-img-box.has-gallery {
+  background: transparent;
+  min-height: 0;
+}
+
+@media (max-width: 600px) {
+  .product-gallery { flex-direction: column-reverse; }
+  .gallery-thumbs {
+    width: 100%;
+    max-height: none;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: visible;
+  }
+  .gallery-thumb { width: 64px; flex-shrink: 0; }
+}

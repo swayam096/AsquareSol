@@ -12,29 +12,24 @@
 <!-- TOP BAR -->
 <div class="top-bar">
   <div class="inner">
-    <span>📞 <a href="tel:+919321556059" style="color:#ccc;text-decoration:none;">+91 9321556059</a>
+    <span>📞 <a href="tel:+919004556059" style="color:#ccc;text-decoration:none;">+91 919004556059</a>
       &nbsp;|&nbsp;
-      <a href="https://wa.me/919321556059" target="_blank" style="color:#25D366;text-decoration:none;">💬 WhatsApp</a>
+      
     </span>
-    <span>✉ <a href="mailto:info@asquaresol.com" style="color:#ccc;text-decoration:none;">info@asquaresol.com</a></span>
+    <span>✉ <a href="mailto:info.asquaresolutions@gmail.com" style="color:#ccc;text-decoration:none;">info.asquaresolutions@gmail.com</a></span>
     <a href="{{ url_for('contact') }}" style="text-decoration:underline; color:#ff6666;">Product Enquiry →</a>
   </div>
+
 </div>
 
 <!-- HEADER -->
 <header>
   <div class="header-inner">
     <a href="{{ url_for('home') }}" class="logo-wrap">
-      <!-- ✏️ REPLACE LOGO: drop your logo file at static/img/logo.png (or .jpg/.svg) -->
+      <!-- ✏️ Logo file lives at static/img/logo.png — the image itself contains the brand name -->
       <img src="{{ url_for('static', filename='img/logo.png') }}"
            alt="A Square Solutions"
-           class="logo-img"
-           onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-      <div class="logo-box" style="display:none;"><span>A</span></div>
-      <div class="logo-text">
-        <h1>A SQUARE<br>SOLUTIONS</h1>
-        <p>All MEP Solutions in A Square</p>
-      </div>
+           class="logo-img">
     </a>
     <nav id="main-nav">
       <ul>
@@ -46,6 +41,7 @@
             <a href="{{ url_for('product_detail', slug='light-fittings') }}">Light Fittings &amp; Luminaires</a>
             <a href="{{ url_for('product_detail', slug='wiring-accessories') }}">Wiring Accessories</a>
             <a href="{{ url_for('product_detail', slug='cable-management') }}">Cable Management</a>
+            <a href="{{ url_for('product_detail', slug='transformers-avr') }}">Transformers &amp; AVR</a>
             <a href="{{ url_for('product_detail', slug='switchgear') }}">Switchgear Distribution</a>
             <a href="{{ url_for('product_detail', slug='circuit-protection') }}">Circuit Protection</a>
             <a href="{{ url_for('product_detail', slug='plumbing-accessories') }}">Plumbing Accessories</a>
@@ -108,27 +104,20 @@
       <div class="footer-logo-wrap">
         <img src="{{ url_for('static', filename='img/logo.png') }}"
              alt="A Square Solutions"
-             class="footer-logo-img"
-             onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
-        <div class="footer-logo-box" style="display:none;"><span>A</span></div>
-        <div>
-          <div class="footer-logo-name">A SQUARE SOLUTIONS</div>
-          <div class="footer-logo-tagline">All MEP Solutions in A Square</div>
-        </div>
+             class="footer-logo-img">
       </div>
-      <p>A young and dynamic company specialised in Electrical, Mechanical and Plumbing construction material, equipment trading and services — globally.</p>
+      <p>A young and dynamic company specializing in the global procurement, trading, and supply of Electrical, Mechanical and Plumbing (MEP) construction materials, equipment, and related services.</p>
       <br>
       <div class="contact-detail">
         <strong>📞</strong>
         <span><a href="tel:+919321556059" style="color:rgba(255,255,255,0.65);text-decoration:none;">+91 9321556059</a></span>
+        <span><a href="tel:+919004556059" style="color:rgba(255,255,255,0.65);text-decoration:none;">+91 9004556059</a></span>
       </div>
-      <div class="contact-detail">
-        <strong>💬</strong>
-        <span><a href="https://wa.me/919321556059" target="_blank" style="color:#25D366;text-decoration:none;">WhatsApp Us</a></span>
-      </div>
+      
       <div class="contact-detail">
         <strong>✉</strong>
         <span><a href="mailto:info@asquaresol.com" style="color:rgba(255,255,255,0.65);text-decoration:none;">info@asquaresol.com</a></span>
+        <span><a href="mailto:info.asquaresolutions@gmail.com" style="color:rgba(255,255,255,0.65);text-decoration:none;">info.asquaresolutions@gmail.com</a></span>
       </div>
       <div class="contact-detail"><strong>📍</strong><span>Dombivali, Thane, Maharashtra – India</span></div>
     </div>
@@ -137,11 +126,17 @@
       <ul>
         <li><a href="{{ url_for('product_detail', slug='cables-wires') }}">Cables &amp; Wires</a></li>
         <li><a href="{{ url_for('product_detail', slug='light-fittings') }}">Light Fittings</a></li>
-        <li><a href="{{ url_for('product_detail', slug='switchgear') }}">Switchgear</a></li>
+        <li><a href="{{ url_for('product_detail', slug='wiring-accessories') }}">Wiring Accessories</a></li>
         <li><a href="{{ url_for('product_detail', slug='cable-management') }}">Cable Management</a></li>
+        <li><a href="{{ url_for('product_detail', slug='transformers-avr') }}">Transformers &amp; AVR</a></li>
+        <li><a href="{{ url_for('product_detail', slug='switchgear') }}">Switchgear Distribution</a></li>
+        <li><a href="{{ url_for('product_detail', slug='circuit-protection') }}">Circuit Protection</a></li>
         <li><a href="{{ url_for('product_detail', slug='power-protection') }}">Power Protection</a></li>
+        <li><a href="{{ url_for('product_detail', slug='lightning-protection') }}">Lightning Protection &amp; Earthing</a></li>
+        <li><a href="{{ url_for('product_detail', slug='security-fire') }}">Security &amp; Fire Alarms</a></li>
+        <li><a href="{{ url_for('product_detail', slug='generators') }}">Generators</a></li>
         <li><a href="{{ url_for('product_detail', slug='plumbing-accessories') }}">Plumbing Accessories</a></li>
-        <li><a href="{{ url_for('product_detail', slug='security-fire') }}">Security &amp; Fire</a></li>
+        <li><a href="{{ url_for('product_detail', slug='ventilation') }}">Mechanical Equipment</a></li>
         <li><a href="{{ url_for('product_detail', slug='bespoke') }}">Bespoke Requirements</a></li>
       </ul>
     </div>
