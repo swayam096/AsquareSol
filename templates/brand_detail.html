@@ -10,6 +10,7 @@
       <span class="current">{{ brand.name }}</span>
     </div>
     <h2>{{ brand.name }}</h2>
+    {% if brand.summary %}<p>{{ brand.summary }}</p>{% endif %}
   </div>
 </div>
 
@@ -25,13 +26,24 @@
       <div>
         <h2 class="section-title">{{ brand.name }}</h2>
         <br>
-        <p style="color:var(--mid-grey);line-height:1.9;">{{ brand.desc }}</p>
-        <br>
-        <p style="color:var(--mid-grey);"><strong>Key Products:</strong> {{ brand.products }}</p>
-        <br>
-        <a class="btn-submit" href="{{ url_for('contact') }}" style="display:inline-block;text-decoration:none;">Enquire About This Brand</a>
+        <p style="color:var(--mid-grey);line-height:1.9;">{{ brand.desc | nl2br | safe }}</p>
+        <a class="btn-submit" href="{{ url_for('contact') }}" style="display:inline-block;text-decoration:none;margin-top:1.5rem;">Enquire About This Brand</a>
       </div>
     </div>
+
+    {% if brand.categories %}
+    <div style="margin-top:3rem;">
+      <h3 class="section-title">Product Categories</h3>
+      <div class="brand-category-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:1.5rem;">
+        {% for cat_name, cat_desc in brand.categories %}
+        <div class="brand-category-card" style="border:1px solid var(--light-grey,#e5e5e5);border-radius:8px;padding:1.25rem;">
+          <h4 style="color:{{ brand.color }};margin-bottom:0.5rem;">{{ cat_name }}</h4>
+          <p style="color:var(--mid-grey);line-height:1.7;">{{ cat_desc | nl2br | safe }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
   </div>
 </div>
 

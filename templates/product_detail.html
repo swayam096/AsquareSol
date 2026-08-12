@@ -3,9 +3,10 @@
 {% block extra_head %}
 <style>
 /* ═════════════════════════════════════════════════════════════════════════
-   PRODUCT GALLERY - big preview on the left, vertical thumbnail strip
-   Hovering a thumbnail swaps the main image. Broken/missing image files
-   are pre-checked in JS and never rendered, so no gray placeholder shows.
+   PRODUCT GALLERY - v2
+   Main image loads immediately (first candidate file), thumbnails populate
+   as they're verified. A skeleton shimmer fills the box while the first
+   image is still in flight, so nothing ever looks "blank".
 ═════════════════════════════════════════════════════════════════════════ */
 .product-gallery {
   display: flex;
@@ -14,51 +15,89 @@
   background: transparent;
 }
 .gallery-main {
+  position: relative;
   flex: 1;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 4px;
-  background: #fff;
+  border-radius: 6px;
+  background: var(--light-grey);
   border: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: center;
+}
+/* shimmer skeleton shown until the first image finishes loading */
+.gallery-main.loading::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, var(--light-grey) 30%, #ececec 50%, var(--light-grey) 70%);
+  background-size: 200% 100%;
+  animation: gallery-shimmer 1.3s ease-in-out infinite;
+}
+@keyframes gallery-shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
 .gallery-main img {
   width: 100%;
   height: 100%;
   object-fit: contain;
   object-position: center;
-  padding: 16px;
+  padding: 20px;
   box-sizing: border-box;
   opacity: 0;
   transition: opacity 0.25s ease;
+  position: relative;
+  z-index: 1;
 }
 .gallery-main img.loaded { opacity: 1; }
 
+.gallery-counter {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(26,26,26,0.72);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 4px 9px;
+  border-radius: 20px;
+  z-index: 2;
+  pointer-events: none;
+}
+
 .gallery-thumbs {
   width: 76px;
-  max-height: 420px;
+  max-height: 460px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 8px;
   flex-shrink: 0;
+  align-self: center;
 }
-.gallery-thumb {
+.gallery-thumb-btn {
   width: 100%;
   aspect-ratio: 1;
-  object-fit: cover;
-  cursor: pointer;
-  border-radius: 4px;
+  padding: 0;
   border: 2px solid transparent;
-  transition: border-color 0.15s;
+  border-radius: 4px;
+  background: var(--light-grey);
+  cursor: pointer;
+  overflow: hidden;
   display: block;
-  background: #fff;
+  transition: border-color 0.15s, opacity 0.15s;
 }
-.gallery-thumb:hover, .gallery-thumb.active {
-  border-color: var(--red);
+.gallery-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
+.gallery-thumb-btn:hover,
+.gallery-thumb-btn.active { border-color: var(--red); }
 
 /* fallback: single static image when product has no imgs list */
 .product-detail-img-box > img {
@@ -66,28 +105,31 @@
   border-radius: 4px;
   display: block;
 }
-
-/* When the gallery is present, kill the container's own gray background
-   and forced min-height so no gray shows around/behind the images */
 .product-detail-img-box.has-gallery {
   background: transparent;
   min-height: 0;
 }
 
-/* Product description formatting - keeps line breaks and adds spacing
-   above numbered section headings so points don't run into each other */
 .product-desc {
   color: var(--mid-grey);
   line-height: 1.9;
 }
-.product-desc br {
-  content: "";
-  display: block;
-  margin-top: 0.4em;
+.product-desc br { content: ""; display: block; margin-top: 0.4em; }
+
+/* ── SINGLE-COLUMN LAYOUT: image up top, everything else flows below it ── */
+.product-detail-wrap {
+  max-width: 780px;
+  margin: 0 auto;
+}
+.product-detail-img-box {
+  max-width: 480px;
+  margin: 0 auto 40px;
+}
+.product-detail-body {
+  padding: 0 4px;
 }
 
 @media (max-width: 600px) {
-  .product-gallery { flex-direction: column-reverse; }
   .gallery-thumbs {
     width: 100%;
     max-height: none;
@@ -95,7 +137,8 @@
     overflow-x: auto;
     overflow-y: visible;
   }
-  .gallery-thumb { width: 64px; flex-shrink: 0; }
+  .gallery-thumb-btn { width: 64px; flex-shrink: 0; }
+  .product-detail-img-box { max-width: 100%; }
 }
 </style>
 {% endblock %}
@@ -115,15 +158,17 @@
 
 <div class="section">
   <div class="container">
-    <div class="grid-2">
+    <div class="product-detail-wrap">
+
       <div class="product-detail-img-box{% if product.imgs %} has-gallery{% endif %}">
         {% if product.imgs %}
         <div class="product-gallery"
              id="prodGallery"
              data-images='{{ product.imgs | tojson }}'
              data-base="{{ url_for('static', filename='img/products/') }}">
-          <div class="gallery-main">
+          <div class="gallery-main loading" id="galleryMainBox">
             <img id="galleryMainImg" alt="{{ product.title }}">
+            <span class="gallery-counter" id="galleryCounter" style="display:none;"></span>
           </div>
           <div class="gallery-thumbs" id="galleryThumbs"></div>
         </div>
@@ -134,7 +179,8 @@
         <div class="detail-icon-fallback" style="display:none;">{{ product.icon }}</div>
         {% endif %}
       </div>
-      <div>
+
+      <div class="product-detail-body">
         <h2 class="section-title">{{ product.title }}</h2>
         <br>
         <p class="product-desc">{{ product.desc | nl2br }}</p>
@@ -147,6 +193,7 @@
         <br>
         <a class="btn-submit" href="{{ url_for('contact') }}" style="display:inline-block;text-decoration:none;">Request a Quote</a>
       </div>
+
     </div>
   </div>
 </div>
@@ -161,55 +208,98 @@
 
   var base = gallery.dataset.base;
   var files = JSON.parse(gallery.dataset.images || '[]');
+  var mainBox = document.getElementById('galleryMainBox');
   var mainImg = document.getElementById('galleryMainImg');
+  var counter = document.getElementById('galleryCounter');
   var thumbsWrap = document.getElementById('galleryThumbs');
 
-  // Pre-check every image URL. Only files that actually load get added
-  // to the gallery, so a missing/misnamed file never shows a broken icon
-  // or a blank gray box.
-  var checks = files.map(function (f) {
+  if (files.length === 0) {
+    gallery.closest('.product-detail-img-box').style.display = 'none';
+    return;
+  }
+
+  // Show the first image the moment it's ready — don't wait on the rest.
+  var firstUrl = base + files[0];
+  var firstOk = new Image();
+  firstOk.onload = function () { setMain(firstUrl, 0); };
+  firstOk.onerror = function () {
+    // first file is bad — fall back to whichever valid image resolves first
+  };
+  firstOk.src = firstUrl;
+
+  // Verify every file in the background and build the thumbnail strip
+  // in the original order once each check resolves.
+  var results = new Array(files.length).fill(null);
+  var pending = files.length;
+
+  files.forEach(function (f, i) {
     var url = base + f;
-    return new Promise(function (resolve) {
-      var test = new Image();
-      test.onload = function () { resolve(url); };
-      test.onerror = function () { resolve(null); };
-      test.src = url;
-    });
+    var test = new Image();
+    test.onload = function () { results[i] = url; done(); };
+    test.onerror = function () { results[i] = false; done(); };
+    test.src = url;
   });
 
-  Promise.all(checks).then(function (results) {
-    var valid = results.filter(Boolean);
+  function done() {
+    pending--;
+    if (pending === 0) finalize();
+  }
+
+  function finalize() {
+    var valid = results.filter(function (r) { return r; });
+
     if (valid.length === 0) {
-      // nothing loaded — hide the whole box so no empty gray square shows
       gallery.closest('.product-detail-img-box').style.display = 'none';
       return;
     }
 
+    thumbsWrap.innerHTML = '';
     valid.forEach(function (url, i) {
-      var thumb = document.createElement('img');
-      thumb.src = url;
-      thumb.className = 'gallery-thumb' + (i === 0 ? ' active' : '');
-      thumb.alt = '';
-      thumb.addEventListener('mouseenter', function () {
-        setMain(url, thumb);
-      });
-      thumbsWrap.appendChild(thumb);
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'gallery-thumb-btn' + (url === mainImg.src ? ' active' : '');
+      btn.setAttribute('aria-label', 'View image ' + (i + 1));
+      var img = document.createElement('img');
+      img.src = url;
+      img.alt = '';
+      btn.appendChild(img);
+
+      function activate() { setMain(url, i, valid.length); }
+      btn.addEventListener('mouseenter', activate); // desktop hover
+      btn.addEventListener('click', activate);       // mobile / accessibility
+
+      thumbsWrap.appendChild(btn);
     });
 
-    setMain(valid[0], thumbsWrap.firstChild);
+    if (valid.length <= 1) {
+      thumbsWrap.style.display = 'none';
+      counter.style.display = 'none';
+    } else {
+      counter.style.display = 'block';
+      counter.textContent = '1 / ' + valid.length;
+    }
 
-    // hide the thumbnail strip entirely if there's only one valid image
-    if (valid.length <= 1) thumbsWrap.style.display = 'none';
-  });
+    // sync active state to whatever is currently showing
+    markActive(mainImg.src);
+  }
 
-  function setMain(url, activeThumb) {
+  function setMain(url, index, total) {
+    mainBox.classList.add('loading');
     mainImg.classList.remove('loaded');
-    mainImg.onload = function () { mainImg.classList.add('loaded'); };
+    mainImg.onload = function () {
+      mainBox.classList.remove('loading');
+      mainImg.classList.add('loaded');
+    };
     mainImg.src = url;
-    document.querySelectorAll('#galleryThumbs .gallery-thumb').forEach(function (t) {
-      t.classList.remove('active');
+    markActive(url);
+    if (total) counter.textContent = (index + 1) + ' / ' + total;
+  }
+
+  function markActive(url) {
+    document.querySelectorAll('#galleryThumbs .gallery-thumb-btn').forEach(function (btn) {
+      var img = btn.querySelector('img');
+      btn.classList.toggle('active', img && img.src === url);
     });
-    if (activeThumb) activeThumb.classList.add('active');
   }
 })();
 </script>

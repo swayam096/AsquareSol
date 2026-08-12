@@ -168,7 +168,30 @@ PRODUCTS = {
         'imgs': ['transformers-avr.jpg', 'transformers-avr-2.jpg', 'transformers-avr-3.jpg', 'transformers-avr-4.jpg', 'transformers-avr-5.jpg'],
         'img': 'transformers-avr.jpg',
         'sub': 'Power, distribution transformers and automatic voltage regulators',
-        'desc': 'A Square Solutions supplies a complete range of transformers and automatic voltage regulators for utility, industrial and commercial power applications, sourced from established manufacturers for reliable long-term performance.',
+        'desc': (
+            "A Square Solutions supplies a complete, engineered range of transformers and automatic voltage "
+            "regulation equipment designed to guarantee stable, reliable power delivery across utility, industrial, "
+            "and commercial installations. Sourced from established, quality-certified manufacturers, our portfolio "
+            "is built to handle demanding load profiles while protecting downstream equipment from voltage "
+            "fluctuations and transmission losses.\n\n"
+            "Our Product Portfolio\n\n"
+            "1. Power & Distribution Transformers\n"
+            "- Power Transformers: High-capacity units engineered for bulk power transmission and step-up/step-down conversion across utility and large industrial networks.\n"
+            "- Distribution Transformers: Reliable, compact units designed to deliver the final stage of voltage conversion to commercial and residential consumers.\n\n"
+            "2. Specialized Transformer Types\n"
+            "- Dry-Type Transformers: Safe, low-maintenance, air-cooled units ideal for indoor installations, high-rise buildings, and fire-sensitive environments.\n"
+            "- Oil-Filled Transformers: Oil-cooled units offering superior heat dissipation and long-term reliability for heavy-duty outdoor and industrial applications.\n"
+            "- Isolation Transformers: Dedicated units that electrically separate circuits to eliminate noise, protect sensitive electronics, and enhance operator safety.\n"
+            "- Auto Transformers: Single-winding, cost-effective units optimized for applications requiring modest voltage adjustment with minimal power loss.\n\n"
+            "3. Voltage Regulation & Monitoring\n"
+            "- Automatic Voltage Regulators (AVR): Intelligent regulation systems that continuously correct incoming voltage fluctuations to protect connected equipment.\n"
+            "- Servo Stabilizers: Precision, motor-driven stabilizers delivering accurate voltage correction for sensitive industrial and commercial loads.\n"
+            "- Transformer Monitoring Systems: Real-time condition-monitoring solutions that track temperature, load, and oil health to enable predictive maintenance and prevent unplanned downtime.\n\n"
+            "Why Choose A Square Solutions?\n"
+            "We partner with established manufacturers to deliver certified, code-compliant transformer and voltage "
+            "regulation equipment, backed by technical support for sizing, specification, and long-term maintenance "
+            "planning - ensuring your power infrastructure stays stable, efficient, and protected."
+        ),
         'items': ['Power Transformers', 'Distribution Transformers', 'Dry-Type Transformers', 'Oil-Filled Transformers', 'Isolation Transformers', 'Auto Transformers', 'Automatic Voltage Regulators (AVR)', 'Servo Stabilizers', 'Transformer Monitoring Systems']
     },
     'switchgear': {
@@ -240,7 +263,7 @@ PRODUCTS = {
     },
     'plumbing-accessories': {
         'title': 'Plumbing Accessories', 'icon': '🚰',
-        'imgs': ['plumbing-accessories.jpg', 'plumbing-accessories-2.jpg', 'plumbing-accessories-3.jpg'],
+        'imgs': ['plumbing-accessories.jpg', 'plumbing-accessories-2.jpg', 'plumbing-accessories-3.jpg', 'plumbing-accessories-4.jpg', 'plumbing-accessories-5.jpg', 'plumbing-accessories-6.jpg'],
         'img': 'plumbing-accessories.jpg',
         'sub': 'Pipes, fittings, valves and plumbing hardware for MEP projects',
         'desc': (
@@ -474,32 +497,510 @@ PRODUCTS = {
     },
 }
 
+# Brand data sourced verbatim from Brand_Description.docx
 BRANDS = {
-    'schneider':     {'name': 'Schneider Electric',   'img': 'schneider.png',   'color': '#3DCD58', 'desc': 'Schneider Electric is a global specialist in energy management and automation, offering integrated solutions across energy and infrastructure, industrial processes, building automation and data centres.', 'products': 'ACBs, MCCBs, MCBs, switchgear, busbar trunking, transformers, UPS, energy meters and building management systems.'},
-    'siemens':       {'name': 'Siemens',               'img': 'siemens.png',     'color': '#009999', 'desc': 'Siemens is a global powerhouse in electronics and electrical engineering, operating in industry, energy and healthcare sectors with a strong presence in automation and digitalization.', 'products': 'Circuit breakers, switchgear, motors, drives, PLCs, building technologies and smart infrastructure solutions.'},
-    'abb':           {'name': 'ABB',                   'img': 'abb.png',         'color': '#CC0000', 'desc': 'ABB is a leading global technology company that energizes the transformation of society and industry to achieve a more productive, sustainable future.', 'products': 'Drives, motors, robotics, circuit breakers, switchgear, transformers and industrial automation solutions.'},
-    'cs-electric':   {'name': 'C&S Electric',          'img': 'cs-electric.png', 'color': '#003399', 'desc': 'C&S Electric is a leading Indian manufacturer of electrical switchgear and protection equipment, known for quality and reliability across HT and LT product ranges.', 'products': 'MCBs, MCCBs, ACBs, fuse gear, distribution boards, bus ducts and metering solutions.'},
-    'kei':           {'name': 'KEI Wires & Cables',    'img': 'kei.png',         'color': '#003366', 'desc': 'KEI Industries is one of India\'s leading manufacturers of cables and wires, serving industries ranging from power to defence with high-quality products.', 'products': 'LT and HT power cables, instrumentation cables, stainless steel wires, winding wires and house wires.'},
-    'eaton':         {'name': 'Eaton',                 'img': 'eaton.png',       'color': '#D71A21', 'desc': 'Eaton is a global power management company providing energy-efficient solutions that help manage electrical, hydraulic and mechanical power more efficiently, reliably and safely.', 'products': 'LED lighting, circuit protection, UPS systems, power distribution and surge protection.'},
-    'bajaj':         {'name': 'Bajaj Electricals',     'img': 'bajaj.png',       'color': '#D40000', 'desc': 'Bajaj Electricals is a diversified conglomerate with a strong presence in consumer products and professional luminaires, trusted across India for decades.', 'products': 'LED luminaires, fans, appliances, street lighting, high-mast lighting and industrial lighting solutions.'},
-    'havells':       {'name': 'Havells',               'img': 'havells.png',     'color': '#CC0000', 'desc': 'Havells India is one of the largest and fastest-growing electrical and power distribution equipment manufacturers with a global footprint.', 'products': 'MCBs, distribution boards, cables, switches, fans, water heaters, LED lighting and domestic appliances.'},
-    'raychem':       {'name': 'Raychem (TE Connectivity)', 'img': 'raychem.png', 'color': '#FF6600', 'desc': 'Raychem, from TE Connectivity, is the world leader in heat shrink technology for power cable jointing, terminations and insulation systems.', 'products': 'Heat shrink cable joints, cold shrink terminations, cable accessories, insulation solutions and connectors.'},
-    'philips':       {'name': 'Philips Lighting',      'img': 'philips.png',     'color': '#0077CC', 'desc': 'Philips Lighting (now Signify) is the world leader in lighting for professionals and consumers, delivering LED solutions with exceptional energy savings.', 'products': 'LED lamps, luminaires, drivers, street lighting, office lighting, industrial lighting and smart lighting controls.'},
-    'ravin':         {'name': 'Ravin Cables',          'img': 'ravin.png',       'color': '#009933', 'desc': 'Ravin Cables is a trusted Indian manufacturer of a wide range of cables for residential, commercial and industrial applications, known for consistent quality.', 'products': 'House wires, flexible cables, LT power cables, control cables and armoured cables.'},
-    'anchor':        {'name': 'Anchor by Panasonic',   'img': 'anchor.png',      'color': '#0033AA', 'desc': 'Anchor by Panasonic is one of India\'s most trusted wiring accessories brands, offering a complete range of modular and industrial electrical products.', 'products': 'Modular switches, sockets, MCBs, distribution boards, wiring accessories and conduits.'},
-    'bhartia-bch':   {'name': 'Bhartia BCH',           'img': 'bhartia-bch.png', 'color': '#333333', 'desc': 'Bhartia BCH is an established player in the electrical sector, providing quality electrical products and solutions for construction and industrial projects.', 'products': 'Wiring accessories, distribution boards, MCBs, earthing systems and industrial electrical components.'},
-    'fcg':           {'name': 'FCG',                   'img': 'fcg.png',         'color': '#CC0000', 'desc': 'FCG is an ISO 9001 certified company specialising in high-quality electrical components and systems for commercial and industrial installations.', 'products': 'Electrical panels, distribution equipment, protection devices and industrial electrical components.'},
-    'lauritz-knudsen': {'name': 'Lauritz Knudsen',     'img': 'lauritz-knudsen.png', 'color': '#003366', 'desc': 'Lauritz Knudsen (L&K) is a trusted name in electrical wiring accessories and switchgear, known for durable and reliable products for residential and commercial installations.', 'products': 'Modular switches, sockets, MCBs, distribution boards and wiring accessories.'},
-    'remedies-earthing': {'name': 'Remedies Earthing Company', 'img': 'remedies-earthing.png', 'color': '#4a7c59', 'desc': 'Remedies Earthing Company is a specialist manufacturer of earthing and grounding products, providing reliable solutions for electrical safety and lightning protection.', 'products': 'Earthing electrodes, earth enhancement compounds, copper bonded rods, earthing accessories and grounding systems.'},
-    'norisys':       {'name': 'Norisys Switches',      'img': 'norisys.png',     'color': '#c0392b', 'desc': 'Norisys is a premium Indian brand offering high-quality modular wiring accessories and switches, combining style with robust performance.', 'products': 'Modular switches, sockets, dimmers, fan regulators, data accessories and distribution boards.'},
-    'ultra-cab':     {'name': 'Ultra Cab',             'img': 'ultra-cab.png',   'color': '#2c3e50', 'desc': 'Ultra Cab is a reputed manufacturer of electrical cables and wires, delivering consistent quality for domestic, commercial and industrial wiring applications.', 'products': 'Building wires, flexible cables, LT power cables, control cables and speciality cables.'},
-    'emerson':       {'name': 'Emerson',               'img': 'emerson.png',     'color': '#1b4f8a', 'desc': 'Emerson is a global technology and engineering company providing innovative solutions for industrial, commercial and residential markets, with a strong focus on power quality.', 'products': 'UPS systems, precision cooling, power distribution, voltage regulators and energy management solutions.'},
-    'abc-transformers': {'name': 'ABC Transformers',   'img': 'abc-transformers.png', 'color': '#e67e22', 'desc': 'ABC Transformers is a leading Indian manufacturer of high-quality distribution and power transformers serving utility, industrial and commercial sectors.', 'products': 'Distribution transformers, power transformers, dry-type transformers and custom transformer solutions.'},
-    'sahara-transformers': {'name': 'Sahara Transformers', 'img': 'sahara-transformers.png', 'color': '#16a085', 'desc': 'Sahara Transformers is a trusted manufacturer providing reliable transformer solutions for power distribution and industrial applications across India.', 'products': 'Distribution transformers, power transformers, isolation transformers and auto transformers.'},
-    'upshine':       {'name': 'Upshine Lighting',      'img': 'upshine.png',     'color': '#f39c12', 'desc': 'Upshine is a professional LED lighting manufacturer offering high-quality, energy-efficient luminaires for commercial, industrial and architectural applications worldwide.', 'products': 'LED downlights, panel lights, high bay lights, track lights, flood lights and architectural lighting.'},
-    'passun':        {'name': 'Passun Lighting',       'img': 'passun.png',      'color': '#8e44ad', 'desc': 'Passun Lighting is a specialist in outdoor and street lighting solutions, providing durable and energy-efficient LED luminaires for infrastructure and urban environments.', 'products': 'LED street lights, flood lights, solar street lights, area lights and outdoor luminaires.'},
-    'enrich':        {'name': 'Enrich',                'img': 'enrich.png',      'color': '#27ae60', 'desc': 'Enrich is a growing brand in electrical components and accessories, providing reliable products for installation and distribution applications.', 'products': 'Electrical accessories, wiring components, connectors and distribution equipment.'},
-    'joint-mask':    {'name': 'Joint Mask Company',    'img': 'joint-mask.png',  'color': '#2980b9', 'desc': 'Joint Mask Company specialises in cable jointing and insulation solutions, providing essential products for power cable installation and maintenance.', 'products': 'Cable joint kits, heat shrink products, cold shrink terminations, insulating tapes and cable accessories.'},
+    'schneider': {
+        'name': 'Schneider Electric', 'img': 'schneider.png', 'color': '#3DCD58',
+        'summary': "Schneider Electric is a global leader in energy technology and sustainability, offering power distribution, industrial automation, and secure power solutions. Key core product lines include circuit breakers, electrical switches, and variable speed drives.",
+        'desc': (
+            "Schneider Electric drives digital transformation by integrating energy management and automation. "
+            "The company delivers efficient solutions for homes, buildings, data centers, infrastructure, and "
+            "industries through safe, connected, and sustainable technologies."
+        ),
+        'categories': [
+            ('Electrical Distribution', 'Miniature circuit breakers (MCBs), air circuit breakers (ACBs), switchboards, and enclosures.'),
+            ('Industrial Automation & Control', 'Programmable logic controllers (PLCs), human-machine interfaces (HMIs), motor starters, and variable speed drives.'),
+            ('Residential & Commercial Products', 'Modular light switches, electrical sockets, and smart home automation devices.'),
+            ('Secure Power & Cooling', 'Uninterruptible power supplies (UPS) and data center infrastructure management systems via the APC brand.'),
+        ],
+        'products': "Miniature circuit breakers (MCBs), air circuit breakers (ACBs), switchboards, and enclosures; Programmable logic controllers (PLCs), human-machine interfaces (HMIs), motor starters, and variable speed drives; Modular light switches, electrical sockets, and smart home automation devices; Uninterruptible power supplies (UPS) and data center infrastructure management systems via the APC brand."
+    },
+    'siemens': {
+        'name': 'Siemens', 'img': 'siemens.png', 'color': '#009999',
+        'summary': "Siemens is a global technology powerhouse focusing on industry, infrastructure, and transport. Its core offerings include industrial automation systems, smart building infrastructure, and digital enterprise software.",
+        'desc': (
+            "Global Leader: Headquartered in Germany, Siemens pioneers technology that transforms the everyday, "
+            "combining the real and digital worlds across manufacturing, energy, and infrastructure.\n"
+            "Purpose-Driven: Focuses on resource efficiency, industrial digitalization, and sustainable urban living."
+        ),
+        'categories': [
+            ('Industrial Automation & Drives', 'SIMATIC PLCs, industrial PCs, SINAMICS frequency converters, and motion control systems.'),
+            ('Industrial Software', 'Product Lifecycle Management (PLM) via Teamcenter, NX CAD/CAM, and the TIA Portal engineering framework.'),
+            ('Smart Infrastructure', 'Low- and medium-voltage power distribution, electrical switchgear, building automation, and fire safety systems.'),
+            ('Mobility & Transport', 'Rail automation, rolling stock, electrification, and intelligent traffic control solutions.'),
+        ],
+        'products': "SIMATIC PLCs, industrial PCs, SINAMICS frequency converters, and motion control systems; PLM via Teamcenter, NX CAD/CAM, and the TIA Portal engineering framework; Low- and medium-voltage power distribution, electrical switchgear, building automation, and fire safety systems; Rail automation, rolling stock, electrification, and intelligent traffic control solutions."
+    },
+    'abb': {
+        'name': 'ABB', 'img': 'abb.png', 'color': '#CC0000',
+        'summary': "ABB is a global technology leader in electrification and automation, enabling a more sustainable and resource-efficient future. Key offerings include electrification products, motion technologies, and robotics. You can review their full scope via the ABB Group Official Website.",
+        'desc': (
+            "ABB is a pioneering technology leader with over 140 years of history, formed by the 1988 merger of "
+            "Sweden's ASEA and Switzerland's Brown, Boveri & Cie. Operating in over 100 countries with roughly "
+            "110,000 employees, the company connects engineering expertise and software to optimize how industries "
+            "run—making them cleaner, smarter, and more productive under the banner \"Engineered to Outrun\"."
+        ),
+        'categories': [
+            ('Electrification', 'Low- and medium-voltage products.\nCircuit breakers, switches, and switchgear.\nElectric vehicle (EV) charging infrastructure.\nModular substations and power protection.'),
+            ('Motion', 'High-efficiency electric motors and generators.\nIndustrial drives and digital powertrain solutions.\nTraction systems for rail and transport.'),
+            ('Automation & Robotics', 'Industrial robots, software, and application packages.\nProgrammable Logic Controllers (PLCs) and control systems.\nMeasurement and analytics instrumentation.'),
+        ],
+        'products': "Low- and medium-voltage products, circuit breakers, switches and switchgear, EV charging infrastructure, modular substations and power protection; high-efficiency electric motors and generators, industrial drives and digital powertrain solutions, traction systems for rail and transport; industrial robots, software and application packages, PLCs and control systems, measurement and analytics instrumentation."
+    },
+    'cs-electric': {
+        'name': 'C&S Electric', 'img': 'cs-electric.png', 'color': '#003399',
+        'summary': "C&S Electric Limited is a leading Indian manufacturer and global exporter of electrical equipment, specializing in power control, protection, and distribution products. Core offerings include low-voltage switchgear, final distribution products, and power busbars.",
+        'desc': (
+            "Founded in 1966, C&S Electric is a trusted name in power management and electrical solutions, serving "
+            "power generation, transmission, industrial, and residential sectors worldwide. Known for strict "
+            "quality control and continuous innovation, the brand operates state-of-the-art manufacturing "
+            "facilities and accredited R&D labs across India."
+        ),
+        'categories': [
+            ('Low Voltage Switchgear', 'Air Circuit Breakers (ACBs) and Moulded Case Circuit Breakers (MCCBs).\nRobusta power contactors, overload relays, and motor starters.\nIndustrial safety, bypass, and changeover switches.'),
+            ('Final Power Distribution', 'Miniature Circuit Breakers (MCBs) and Residual Current Circuit Breakers (RCCBs).\nDistribution Boards (DBs).\nElusio and Divino modular switches.'),
+            ('Busbars & Bustrunking', 'Metabar LV bustrunking and sandwich/compact air busbars.\nLV and MV isolated/non-segregated phase busducts.'),
+            ('Protection & Measurement Devices', 'Numerical relays and advanced transformer protection IEDs.\nMeters, APFC units, and generator controllers.'),
+        ],
+        'products': "ACBs and MCCBs, Robusta power contactors, overload relays and motor starters, industrial safety/bypass/changeover switches; MCBs and RCCBs, distribution boards, Elusio and Divino modular switches; Metabar LV bustrunking and sandwich/compact air busbars, LV and MV busducts; numerical relays and advanced transformer protection IEDs, meters, APFC units and generator controllers."
+    },
+    'lauritz-knudsen': {
+        'name': 'Lauritz Knudsen', 'img': 'lauritz-knudsen.png', 'color': '#003366',
+        'summary': "Lauritz Knudsen Electrical & Automation (formerly L&T Switchgear) is a pioneering force in the electrical and automation industry, carrying forward a rich legacy of over 70 years in India. As a part of the Schneider Electric Group, the brand combines global expertise with deep-rooted local knowledge to power India's growth.",
+        'desc': (
+            "Renowned for its commitment to the \"Make in India\" initiative and the vision of Viksit Bharat, "
+            "Lauritz Knudsen offers world-class solutions in Low Voltage (LV) and Medium Voltage (MV) switchgear, "
+            "energy management, and industrial automation. With a robust footprint of over 2 million sq. ft. of "
+            "manufacturing capacity and a presence in 500+ cities, the brand is dedicated to delivering safety, "
+            "reliability, and innovation across homes, agriculture, infrastructure, and industries.\n\n"
+            "Lauritz Knudsen provides a comprehensive range of electrical solutions designed for precision, "
+            "durability, and efficiency."
+        ),
+        'categories': [
+            ('Low & Medium Voltage Switchgear', 'Circuit Breakers: Air Circuit Breakers (ACBs) (e.g., Omega series) and Molded Case Circuit Breakers (MCCBs) (e.g., Dsine series) for robust circuit protection.\nSwitch Disconnector Fuses (SDF): Reliable isolation and switching solutions for industrial safety.\nVacuum Circuit Breakers (VCB): Medium-voltage breakers designed for high-performance protection.'),
+            ('Power & Final Distribution', 'Distribution Boards: Modular and scalable boards for efficient power distribution in commercial and residential buildings.\nProtection Devices: Miniature Circuit Breakers (MCB), Residual Current Circuit Breakers (RCCB), and RCBOs to ensure safety against overloads and earth leakage.\nBusbar Trunking Systems: S-Line busbars (Class-F insulation) for reliable power transmission in large infrastructures.'),
+            ('Motor Control & Automation', 'Contactors & Relays: A wide array of contactors (250–6300 A) and thermal overload relays for precise motor management.\nStarters: Direct-on-Line (DOL) and Star-Delta starters for industrial and agricultural motor control.\nIndustrial Automation: Programmable Logic Controllers (PLCs), HMIs, and variable frequency drives (VFDs) for process optimization.'),
+            ('Home Electricals (Wiring Accessories)', 'Modular Switches & Sockets: Premium design series tailored for modern interiors, including:\nenGem: Durable switches with LED indicators and flat designs.\nenglaze: Glass, wood, and metal finish plates for luxury aesthetics.\nentice: Fire-retardant switches with multimedia connectors (HDMI, USB).'),
+            ('Agriculture Solutions', 'Pump Controllers: Specialized starters (e.g., MK1DOL) and submersible pump controllers designed to withstand rural power fluctuations and harsh conditions.\nAuto-Source Changeover: Solutions like ACCL (Automatic Changeover with Current Limiter) for seamless generator-to-mains switching.'),
+            ('New Energy & Smart Solutions', 'EV Charging Ecosystem: Integrated charging solutions for the growing electric vehicle market.\nSmart Metering: Digital tariff meters and energy management systems for precise monitoring.'),
+        ],
+        'products': "Omega ACBs and Dsine MCCBs, switch disconnector fuses (SDF), vacuum circuit breakers (VCB); distribution boards, MCB/RCCB/RCBO protection devices, S-Line busbar trunking systems; contactors (250–6300 A) and thermal overload relays, DOL and Star-Delta starters, PLCs/HMIs/VFDs; enGem, englaze and entice modular switches & sockets; MK1DOL pump controllers and ACCL auto-source changeover; EV charging ecosystem and smart metering."
+    },
+    'eaton': {
+        'name': 'Eaton', 'img': 'eaton.png', 'color': '#D71A21',
+        'summary': "Eaton is an intelligent power management company founded in 1911 that provides energy-efficient solutions for managing electrical, hydraulic, and mechanical power safely and sustainably across more than 160 countries. Its core product categories include circuit breakers, uninterruptible power supplies (UPS), and variable frequency drives.",
+        'desc': (
+            "Eaton is dedicated to improving the quality of life and protecting the environment through sustainable "
+            "power management technologies. By capitalizing on global trends like electrification and "
+            "digitalization, Eaton helps customers across data center, utility, industrial, commercial, and "
+            "residential markets solve critical power challenges."
+        ),
+        'categories': [
+            ('Electrical Circuit Protection', 'Miniature and molded case circuit breakers.\nFuses and fuse holders.\nSurge protection devices.'),
+            ('Backup Power & Thermal Management', 'Uninterruptible power supplies (UPS).\nPower distribution units (PDUs).\nLiquid and air cooling systems.'),
+            ('Industrial Controls & Automation', 'Variable frequency drives (VFDs).\nProgrammable logic controllers (PLCs) and HMIs.\nContactors and motor starters.'),
+            ('Power Distribution', 'Switchgear and switchboards.\nPanelboards and loadcenters.\nTransformers.'),
+        ],
+        'products': "Miniature and molded case circuit breakers, fuses and fuse holders, surge protection devices; UPS, power distribution units (PDUs), liquid and air cooling systems; variable frequency drives (VFDs), PLCs and HMIs, contactors and motor starters; switchgear and switchboards, panelboards and loadcenters, transformers."
+    },
+    'havells': {
+        'name': 'Havells', 'img': 'havells.png', 'color': '#CC0000',
+        'summary': "Havells India Limited is a leading Fast-Moving Electrical Goods (FMEG) company and power distribution equipment manufacturer. The brand offers core product lines including fans, lighting, cables, and home appliances.",
+        'desc': (
+            "Havells is a prominent Indian multinational electrical equipment company with a strong global "
+            "footprint spanning over 60 countries. Known for its commitment to quality and \"Make in India\" "
+            "manufacturing, Havells produces most of its offerings in-house across multiple state-of-the-art "
+            "plants. It caters to residential, commercial, and industrial markets."
+        ),
+        'categories': [
+            ('Fans', 'Ceiling, pedestal, wall, and exhaust fans designed for energy efficiency and style.'),
+            ('Lighting', 'Consumer and professional LED lighting, battens, and decorative fixtures.'),
+            ('Cables & Wires', 'Safe, fire-resistant flexible cables and power cords.'),
+            ('Switchgear', 'Domestic and industrial circuit protection devices, MCBs, and distribution boards.'),
+            ('Home & Kitchen Appliances', 'Irons, mixer grinders, air fryers, induction cooktops, and electric kettles.'),
+            ('Water Heaters & Purifiers', 'High-efficiency geysers and RO+UV water purification systems.'),
+            ('Personal Grooming', 'Hair straighteners, trimmers, and grooming kits.'),
+        ],
+        'products': "Ceiling, pedestal, wall, and exhaust fans; consumer and professional LED lighting, battens and decorative fixtures; fire-resistant flexible cables and power cords; domestic and industrial MCBs and distribution boards; irons, mixer grinders, air fryers, induction cooktops and electric kettles; geysers and RO+UV water purifiers; hair straighteners, trimmers and grooming kits."
+    },
+    'anchor': {
+        'name': 'Anchor by Panasonic', 'img': 'anchor.png', 'color': '#0033AA',
+        'summary': "Panasonic Life Solutions India (formerly known as Anchor Electricals) combines 50 years of trusted Indian heritage with Japanese technological excellence. As a wholly-owned subsidiary of Panasonic Holdings Corporation, the brand is a market leader in electrical construction materials. It is universally recognized for delivering unmatched safety, reliability, and innovative design to Indian households and commercial spaces.",
+        'desc': (
+            "Panasonic Life Solutions India (formerly known as Anchor Electricals) combines 50 years of trusted "
+            "Indian heritage with Japanese technological excellence. As a wholly-owned subsidiary of Panasonic "
+            "Holdings Corporation, the brand is a market leader in electrical construction materials. It is "
+            "universally recognized for delivering unmatched safety, reliability, and innovative design to Indian "
+            "households and commercial spaces."
+        ),
+        'categories': [
+            ('Wiring Devices and Switches', 'Modular Switches: Premium, sleek designs including the Roma, Penta Modular, and Vision series.\nNon-Modular Switches: Traditional, durable, and cost-effective piano switches for everyday use.\nGrid and Plates: Modern, flame-retardant outer plates available in various textures and colors.'),
+            ('Wires and Cables', 'Residential Wires: Fire-retardant (FR) and Low Smoke Fumeless (FR-LSH) copper wires for maximum home safety.\nSpecialty Cables: High-grade coaxial TV cables, telephone cables, and LAN cables for seamless connectivity.'),
+            ('Switchgears and Power Protection', 'Miniature Circuit Breakers (MCBs): Advanced tripping mechanisms to protect appliances from short circuits and overloads.\nResidual Current Circuit Breakers (RCCBs): High-sensitivity shock protection devices for human safety.\nDistribution Boards (DBs): Ergonomic and aesthetically pleasing enclosures for organized power distribution.'),
+            ('LED Lighting Solutions', 'Indoor Lighting: Energy-efficient LED bulbs, battens, downlights, and panel lights for homes and offices.\nOutdoor & Industrial: Heavy-duty floodlights, street lights, and high-bay lighting for commercial spaces.'),
+            ('Indoor Air Quality (IAQ) & Fan', 'Ceiling Fans: High-speed, energy-saving fans featuring modern designs and anti-dust technology.\nExhaust Fans: Powerful ventilation solutions for kitchens, bathrooms, and commercial cabins.'),
+            ('Home Automation & Smart Solutions', 'Smart Switches: Wi-Fi-enabled touch switches compatible with voice assistants like Alexa and Google Assistant.\nSensors: Motion and occupancy sensors optimized for energy conservation.'),
+        ],
+        'products': "Roma, Penta Modular and Vision modular switches, piano non-modular switches, flame-retardant grid and plates; FR and FR-LSH residential wires, coaxial TV/telephone/LAN cables; MCBs, RCCBs, and distribution boards; indoor LED bulbs, battens, downlights and panel lights, outdoor floodlights, street lights and high-bay lighting; anti-dust ceiling fans and exhaust fans; Wi-Fi-enabled smart switches and motion/occupancy sensors."
+    },
+    'kei': {
+        'name': 'KEI Wires & Cables', 'img': 'kei.png', 'color': '#003366',
+        'summary': "Founded in 1968, KEI Industries Limited is a leading global manufacturer of wires and cables, offering high-tension and low-tension power cables, house wires, and stainless-steel wires to clients in over 60 countries.",
+        'desc': (
+            "KEI Industries Limited has grown from a modest partnership firm into an Indian multinational "
+            "electrical and cabling powerhouse. Headquartered in New Delhi, KEI operates state-of-the-art "
+            "manufacturing plants backed by advanced technology. Known for uncompromising safety and adherence to "
+            "international quality benchmarks, the brand serves major institutional, industrial, and retail "
+            "markets worldwide."
+        ),
+        'categories': [
+            ('Extra-High Voltage (EHV) & High Voltage (HV) Cables', 'Advanced power transmission cables manufactured up to 400 kV.'),
+            ('Low Voltage (LV) & Medium Voltage (MV) Cables', 'Robust power and distribution cables designed with PVC, XLPE, and EPR insulation.'),
+            ('House Wires & Building Wires', 'Safe, high-performance domestic wiring solutions including flame-retardant (FR) and zero-halogen (HFFR/Banfire) options.'),
+            ('Control & Instrumentation Cables', 'Specialized industrial cables providing high thermal stability and protection against electrical interference.'),
+            ('Specialty & Flexible Cables', 'Multicore flexible cables, rubber/elastomeric cables, solar cables, fire survival wires, and EV charging cables.'),
+        ],
+        'products': "EHV and HV power transmission cables up to 400kV; LV and MV power/distribution cables with PVC, XLPE and EPR insulation; house and building wires (FR and HFFR/Banfire); control and instrumentation cables; multicore flexible cables, rubber/elastomeric cables, solar cables, fire survival wires and EV charging cables."
+    },
+    'polycab': {
+        'name': 'Polycab', 'img': 'polycab.png', 'color': '#009933',
+        'summary': "Polycab India Limited is India's top electrical brand, offering high-quality wires and cables, electric fans, and LED lighting solutions.",
+        'desc': (
+            "Polycab is a market leader and India's largest manufacturer of wires and cables. Over the years, the "
+            "brand has expanded its footprint into Fast-Moving Electrical Goods (FMEG). Guided by safety, "
+            "innovation, and green technology, Polycab serves customers in more than 70 countries with advanced "
+            "manufacturing facilities."
+        ),
+        'categories': [
+            ('Wires and Cables', 'House wires (e.g., Green Wire+, Suprema, LF FR).\nLow voltage, medium voltage, and extra-high voltage power cables.\nSpecial-purpose, control, and instrumentation cables.\nCommunication, LAN, and optical fiber cables.'),
+            ('Fast-Moving Electrical Goods (FMEG) & Appliances', 'Electric Fans: Ceiling, table, wall, pedestal, and exhaust fans.\nLighting & Luminaires: LED bulbs, panel lights, downlights, and battens.\nSwitches & Switchgear: Modular switches (Levana, Etira), MCBs, RCCBs, and distribution boards.\nOther Essentials: Water heaters, solar products, and conduit pipes.'),
+        ],
+        'products': "Green Wire+, Suprema and LF FR house wires; LV, MV and EHV power cables; special-purpose, control and instrumentation cables; communication, LAN and optical fiber cables; ceiling, table, wall, pedestal and exhaust fans; LED bulbs, panel lights, downlights and battens; Levana and Etira modular switches, MCBs, RCCBs and distribution boards; water heaters, solar products and conduit pipes."
+    },
+    'ultra-cab-mfg': {
+        'name': 'Ultra Cab', 'img': 'ultra-cab-mfg.png', 'color': '#2c3e50',
+        'summary': "Ultracab (India) Limited is a premier manufacturer and exporter of electric wires and cables with over two decades of industry experience, operating from an advanced manufacturing plant in Rajkot, Gujarat. The company offers core products including house wires, submersible flat cables, and industrial flexible cables.",
+        'desc': (
+            "Experience: Over 22 years of market presence and global exporting.\n"
+            "Manufacturing: State-of-the-art facility in Shapar, Rajkot (Gujarat) using modern technology and "
+            "strict quality standards.\n"
+            "Credentials: Approved vendor for over 100 government entities and major corporate clients."
+        ),
+        'categories': [
+            ('House & Building Wires', 'FR, FRLS, and HRLF variants designed for safe residential and commercial electrification.'),
+            ('Submersible Flat Cables', 'Durable 3-core flat cables engineered for deep-well submersible pumps and harsh watery conditions.'),
+            ('Industrial Flexible Cables', 'Single and multi-core flexible wires built for high-performance industrial equipment.'),
+            ('Power & Control Cables', 'PVC and XLPE insulated low-tension (LT) copper and aluminium armoured/unarmoured cables.'),
+            ('Specialty & International Range', 'Solar cables, elevator trailing cables, welding/battery cables, and auto cables.'),
+        ],
+        'products': "FR, FRLS and HRLF house and building wires; 3-core submersible flat cables; single and multi-core industrial flexible cables; PVC and XLPE insulated LT copper and aluminium armoured/unarmoured power and control cables; solar cables, elevator trailing cables, welding/battery cables and auto cables."
+    },
+    'norisys': {
+        'name': 'Norisys Switches', 'img': 'norisys.png', 'color': '#c0392b',
+        'summary': "Norisys is a premier Indian manufacturer founded in 1987, specializing in high-end electrical switchgear, modular switches, and home automation accessories engineered with advanced technology and sophisticated design.",
+        'desc': (
+            "Established: 1987 in India, with over 30 years of manufacturing excellence.\n"
+            "Core Philosophy: Combines high-grade engineering plastics and robust metals to deliver fire-retardant, "
+            "highly durable, and aesthetically refined electrical solutions.\n"
+            "Application: Ideal for luxury residences, commercial offices, modern hospitals, and premium hotels."
+        ),
+        'categories': [
+            ('Modular Switches & Sockets', 'Sleek, screwless, and snap-fit rocker/touch designs available across popular lines like the CUBE Series, SQUARE Series, and TG9 Series.'),
+            ('Fan Regulators & Dimmers', 'Ergonomic, durable rotary and bar-shaped electronic control modules.'),
+            ('Hospitality Solutions', 'Specialized guest-room fittings including key card switches, shaver sockets, do-not-disturb indicators, and call-bell systems.'),
+            ('Distribution & Protection', 'Compact modular MCBs (Miniature Circuit Breakers) and single-phase motor starters.'),
+            ('Accessories & Plates', 'High-speed communication data/telephone sockets, step-marker night lights, optical/acoustic signaling units, and interchangeable designer cover plates.'),
+        ],
+        'products': "CUBE Series, SQUARE Series and TG9 Series modular switches and sockets; rotary and bar-shaped fan regulators and dimmers; key card switches, shaver sockets, do-not-disturb indicators and call-bell systems; modular MCBs and single-phase motor starters; data/telephone sockets, step-marker night lights, signaling units and designer cover plates."
+    },
+    'abc-transformers': {
+        'name': 'ABC Transformers', 'img': 'abc-transformers.png', 'color': '#e67e22',
+        'summary': "ABC Transformers is a trusted Indian manufacturer established in 1993, specializing in high-efficiency power and distribution solutions. Their core product offerings feature Power transformers, Distribution transformers, and Servo voltage stabilizers.",
+        'desc': (
+            "Founded in 1993 in Noida, Uttar Pradesh, ABC Transformers Pvt. Ltd. is a leading manufacturer and "
+            "exporter of power and distribution equipment. With over 30 years of engineering expertise, the "
+            "ISO-certified brand builds high-performance electrical units up to 50MVA and 132kV class. They serve "
+            "major domestic utilities and global clients across more than 20 countries, emphasizing energy "
+            "efficiency and strict adherence to international standards like IS and IEC."
+        ),
+        'categories': [
+            ('Power & Distribution Transformers', 'High-capacity copper-wound oil-cooled (ONAN) units designed for heavy industrial and utility grids.'),
+            ('Special Purpose Transformers', 'Includes solar inverter transformers, furnace transformers, and amorphous core energy-saving units.'),
+            ('Dry Type & VPI Transformers', 'Safe, low-maintenance, air-cooled options ideal for sensitive indoor commercial settings.'),
+            ('Servo Voltage Stabilizers & AVRs', 'Air-cooled and high-tension automatic voltage regulators protecting heavy equipment from voltage fluctuations.'),
+            ('Instrument & Isolation Transformers', 'Specialized auto-transformers and ultra-isolation units for clean, noise-free power delivery.'),
+            ('HT Switchgear', 'Reliable vacuum circuit breakers (VCB) and breaker panels for high-tension network protection.'),
+        ],
+        'products': "Copper-wound oil-cooled (ONAN) power and distribution transformers; solar inverter, furnace and amorphous core energy-saving transformers; dry type and VPI transformers; servo voltage stabilizers and AVRs; instrument, isolation and auto-transformers; HT switchgear (vacuum circuit breakers and breaker panels)."
+    },
+    'sahara-transformers': {
+        'name': 'Sahara Transformers', 'img': 'sahara-transformers.png', 'color': '#16a085',
+        'summary': "Sahara Transformers is an established manufacturer of high-quality industrial transformers, reactors, and power control units based in Pune, Maharashtra, India. Founded in 2011, the brand delivers reliable energy and custom engineering solutions featuring core products like single-phase and three-phase transformers, distribution transformers, and control panels.",
+        'desc': (
+            "Established: 2011 in Pune, Maharashtra by Mr. Sudhir Yadav.\n"
+            "Expertise: Custom design and manufacturing of electrical power equipment, adhering to stringent "
+            "national and international standards.\n"
+            "Capabilities: Equipped with automated coil winding machines, vacuum impregnation plants, and advanced "
+            "in-house testing facilities."
+        ),
+        'categories': [
+            ('Transformers', 'Single-phase, three-phase, step-down, isolation, auto, and distribution transformers up to 2000 KVA.'),
+            ('Reactors & Instrument Units', 'LT/HT reactors, harmonic reactors, and HT potential/current transformers.'),
+            ('Industrial Equipment', 'Control and APFC panels, plating rectifiers, UPS, battery chargers, and welding machines.'),
+        ],
+        'products': "Single-phase, three-phase, step-down, isolation, auto and distribution transformers up to 2000 KVA; LT/HT reactors, harmonic reactors and HT potential/current transformers; control and APFC panels, plating rectifiers, UPS, battery chargers and welding machines."
+    },
+    'raychem': {
+        'name': 'Raychem (TE Connectivity)', 'img': 'raychem.png', 'color': '#FF6600',
+        'summary': "Raychem is a globally recognized engineering brand (managed via TE Connectivity and regional partners like Raychem RPG) renowned for pioneering heat-shrink technology, high-performance insulation, and reliable electrical connection systems designed for harsh industrial, aerospace, and power infrastructure environments.",
+        'desc': (
+            "Pioneering Innovation: Invented revolutionary cross-linked polymer and self-regulating trace heating "
+            "solutions.\n"
+            "Global Trust: Trusted across power grids, defense, automotive, and oil & gas sectors for extreme "
+            "durability.\n"
+            "Harsh Environment Resilience: Engineered to withstand severe weathering, UV light, pollution, and "
+            "chemical exposure."
+        ),
+        'categories': [
+            ('Heat Shrink Tubing and Sleeves', 'Industry-standard polyolefin tubing, molded parts, and end caps for insulation and sealing.'),
+            ('Cable Accessories', 'Medium and high-voltage cable joints, terminations, and screened connectors up to extra-high voltage applications.'),
+            ('Wire and Cable', 'High-performance hook-up wires, specialized cable assemblies, and harnessing components.'),
+            ('Electrical Protection', 'Polymeric surge arresters, insulators, and asset/wildlife protection components.'),
+            ('Industrial Infrastructure', 'Robust cable management solutions, clamping systems, and specialized distribution components.'),
+        ],
+        'products': "Polyolefin heat shrink tubing, molded parts and end caps; medium and high-voltage cable joints, terminations and screened connectors; hook-up wires and cable assemblies; polymeric surge arresters, insulators and asset/wildlife protection components; cable management and clamping systems."
+    },
+    'joint-mask': {
+        'name': 'Joint Mask Company', 'img': 'joint-mask.png', 'color': '#2980b9',
+        'summary': "Jointmask is a certified company specializing in the development, manufacturing, and marketing of high-quality heat shrink cable jointing kits and accessories up to 66 kV. Their core product offerings include low and high voltage cable joints, heat shrink breakouts, rain skirts/sheds, and resin-cast cable accessories.",
+        'desc': (
+            "Who we are: A trusted maker and global supplier of reliable power distribution and electrical "
+            "insulation solutions.\n"
+            "What we do: Design and test long-lasting heat shrink systems that match the full design life cycle of "
+            "cables.\n"
+            "Where we serve: Supplying industrial and power sectors across domestic and international markets."
+        ),
+        'categories': [
+            ('Heat Shrink Cable Jointing Kits', 'Engineered for low, medium, and high voltage applications up to 66 kV.'),
+            ('Heat Shrink HT Breakouts', 'Anti-tracking moisture seals for 3-core cables up to 36 kV.'),
+            ('Heat Shrink Rain Skirts / Sheds', 'Creepage extension skirts designed to prevent short circuits during wet weather.'),
+            ('Resin-Cast Cable Accessories', 'Clear, UV-resistant, impact-strong polycarbonate joints for straight and branch setups.'),
+        ],
+        'products': "Heat shrink cable jointing kits for LV, MV and HV applications up to 66 kV; heat shrink HT breakouts for 3-core cables up to 36 kV; heat shrink rain skirts/sheds; resin-cast, UV-resistant polycarbonate cable accessories."
+    },
+    'remedies-earthing': {
+        'name': 'Remedies Earthing Company', 'img': 'remedies-earthing.png', 'color': '#4a7c59',
+        'summary': "Remedies Earthing Systems is an ISO 9001:2015 certified manufacturer and supplier established in 2006, specializing in maintenance-free chemical earthing, lightning protection, and surge protection systems. The brand delivers reliable safety solutions for industrial, commercial, and residential applications.",
+        'desc': (
+            "Founded: 2006 in Lucknow, Uttar Pradesh, India.\n"
+            "Focus: High-performance electrical safety, corrosion-resistant grounding, and fault current dissipation.\n"
+            "Reach: Trusted national and international supplier serving major markets."
+        ),
+        'categories': [
+            ('Electrodes & Rods', 'Copper bonded rods, GI earthing electrodes, and copper earthing electrodes designed for deep-earth longevity.'),
+            ('Lightning Arresters', 'ESE (Early Streamer Emission) active lightning rods and conventional copper arresters.'),
+            ('Compounds & Backfill', 'Earthing backfill compounds and conductive earth-enhancing powders (like Eric) to lower soil resistance.'),
+            ('Protection & Accessories', 'Surge protection devices, earth pit covers, super earthing kits, and mobile portable earthing kits.'),
+        ],
+        'products': "Copper bonded rods, GI and copper earthing electrodes; ESE active and conventional copper lightning arresters; earthing backfill compounds and Eric conductive earth-enhancing powders; surge protection devices, earth pit covers, super earthing kits and portable earthing kits."
+    },
+    'axis': {
+        'name': 'Axis Electrical Components', 'img': 'axis.png', 'color': '#CC0000',
+        'summary': "Axis (Axis Electrical Components) is a global leader and premier manufacturer of Earthing and Lightning Protection Systems. With over 30 years of expertise, Axis supplies UL-listed and international standard-compliant safety equipment to projects across more than 80 countries.",
+        'desc': (
+            "Axis is an ISO 9001:2015 certified Indian manufacturer and exporter specializing in non-ferrous and "
+            "electrical safety components. Their systems are built to rigid global benchmarks—such as IEC, BS, and "
+            "UL—serving critical power, industrial, telecom, and utility sectors worldwide."
+        ),
+        'categories': [
+            ('Earth Rods & Electrodes', 'Corrosion-resistant copper-bonded, solid copper, and stainless steel rods designed for deep-driving and high fault-current capacity.'),
+            ('Earth Enhancing Compounds', 'Conductive backfilling materials like Axifill, engineered to permanently lower soil resistivity and stabilize ground performance.'),
+            ('Earthing Plates & Strips', 'High-surface-area copper, GI, and aluminum plates and strips used for reliable ground termination.'),
+            ('Clamps, Lugs & Connectors', 'Heavy-duty brass, copper, and bimetallic clamps, couplers, and structural bonds.'),
+            ('Exothermic Welding Systems', 'AXIWELD powder and molds for permanent, molecular-level copper-to-copper or copper-to-steel connections.'),
+            ('Lightning Protection Systems', 'Air terminals, ESE lightning arresters, and down-conductor components.'),
+        ],
+        'products': "Copper-bonded, solid copper and stainless steel earth rods and electrodes; Axifill earth enhancing compounds; copper, GI and aluminum earthing plates and strips; brass, copper and bimetallic clamps, lugs and connectors; AXIWELD exothermic welding systems; lightning air terminals, ESE arresters and down-conductor components."
+    },
+    'philips': {
+        'name': 'Philips Lighting', 'img': 'philips.png', 'color': '#0077CC',
+        'summary': "Philips Lighting (Signify) is the global leader in lighting solutions, pioneering high-quality, energy-efficient illumination for over 130 years. The brand blends innovation with sustainability to transform homes, businesses, and urban spaces. Known for its world-class engineering, Philips focuses on improving lives through meaningful, smart, and durable lighting technology.",
+        'desc': (
+            "Philips Lighting (Signify) is the global leader in lighting solutions, pioneering high-quality, "
+            "energy-efficient illumination for over 130 years. The brand blends innovation with sustainability to "
+            "transform homes, businesses, and urban spaces. Known for its world-class engineering, Philips focuses "
+            "on improving lives through meaningful, smart, and durable lighting technology."
+        ),
+        'categories': [
+            ('Smart Lighting (Philips Hue)', 'Advanced connected bulbs, lightstrips, and lamps that feature millions of colors, automated schedules, and smart home synchronization.'),
+            ('LED Bulbs & Tubes', 'Highly energy-efficient, long-lasting bulbs available in various bases, shapes, and warm-to-cool color temperatures to replace traditional lighting.'),
+            ('Indoor Luminaires', 'Stylish ceiling lights, downlights, spotlights, and pendant lamps designed to complement modern residential and commercial interiors.'),
+            ('Outdoor Lighting', 'Weather-resistant floodlights, wall lanterns, solar-powered garden lights, and path illuminators engineered for security and aesthetics.'),
+            ('Professional & Industrial Lighting', 'High-performance high-bays, street lighting, and office linear fixtures optimized for maximum productivity and energy savings.'),
+        ],
+        'products': "Philips Hue connected bulbs, lightstrips and lamps; energy-efficient LED bulbs and tubes; ceiling lights, downlights, spotlights and pendant lamps; weather-resistant floodlights, wall lanterns and solar garden lights; high-bays, street lighting and office linear fixtures."
+    },
+    'wipro': {
+        'name': 'Wipro Lighting', 'img': 'wipro.png', 'color': '#00539f',
+        'summary': "Wipro Lighting is a pioneer in manufacturing state-of-the-art LED lighting solutions. We blend deep design aesthetics with cutting-edge technology to create smart, energy-efficient, and sustainable illumination for diverse spaces. Guided by our core philosophy of innovation and sustainability, we deliver human-centric lighting solutions that enhance productivity, foster well-being, and transform modern workspaces and urban environments.",
+        'desc': (
+            "Wipro Lighting is a pioneer in manufacturing state-of-the-art LED lighting solutions. We blend deep "
+            "design aesthetics with cutting-edge technology to create smart, energy-efficient, and sustainable "
+            "illumination for diverse spaces. Guided by our core philosophy of innovation and sustainability, we "
+            "deliver human-centric lighting solutions that enhance productivity, foster well-being, and transform "
+            "modern workspaces and urban environments."
+        ),
+        'categories': [
+            ('Commercial Office Lighting', 'Recessed Luminaires: Sleek, glare-free ceiling panels optimized for modern workspaces.\nSuspended Lights: Linear profiles that combine functional task lighting with architectural design.\nDownlights: Energy-efficient spotlights for ambient corridor and cabin illumination.'),
+            ('Industrial & Warehousing Solutions', 'High-Bay & Low-Bay LED Lights: High-lumen fixtures built for factories, warehouses, and heavy engineering plants.\nCleanroom Luminaires: Specialized, dust-proof, and vapor-proof lighting for pharma and healthcare facilities.\nFlameproof Lighting: Certified, heavy-duty lighting designed for hazardous and volatile environments.'),
+            ('Smart & Connected Lighting (IoT)', 'Power over Ethernet (PoE) Lighting: Smart fixtures that share data and power via a single network cable.\nWireless Control Systems: Advanced dimming, scheduling, and motion-sensing systems for maximum energy savings.\nHuman-Centric Lighting (HCL): Systems that mimic natural daylight cycles to improve mood and alertness.'),
+            ('Outdoor & Urban Lighting', 'Smart Street Lights: IoT-enabled, dimmable street lighting networks for safer, smarter cities.\nLandscape & Facade Illumination: Floodlights and bollards engineered to enhance architectural exteriors.\nHigh-Mast Lighting: Power-packed high masts for large open areas, ports, and transport hubs.'),
+            ('Healthcare & Retail Lighting', 'Anti-Microbial Lighting: Specialized fixtures designed to curb bacterial growth in sterile clinical spaces.\nAccent & Track Lights: High color-rendering (CRI) display lighting to make retail merchandise pop.'),
+        ],
+        'products': "Recessed luminaires, suspended lights and downlights for offices; high-bay/low-bay, cleanroom and flameproof lighting for industrial use; PoE lighting, wireless control systems and human-centric lighting (HCL); smart street lights, landscape/facade illumination and high-mast lighting; anti-microbial lighting and accent/track lights for healthcare and retail."
+    },
+    'upshine': {
+        'name': 'Upshine Lighting', 'img': 'upshine.png', 'color': '#f39c12',
+        'summary': "Upshine Lighting is a leading global LED manufacturer specializing in innovative commercial, architectural, and residential lighting solutions. Core product lines include recessed downlights, LED track lights, and smart IoT lighting.",
+        'desc': (
+            "Established in 2009 and headquartered in Shenzhen, China, Upshine Lighting is a client-focused, "
+            "technology-driven LED manufacturer and differentiated solutions provider. With over 95% of products "
+            "featuring self-designed original concepts, the brand emphasizes robust research and development, "
+            "strict quality testing, and versatile OEM/ODM services for worldwide markets."
+        ),
+        'categories': [
+            ('Professional Commercial Lighting', 'High-efficiency recessed downlights.\nModular track lights.\nSurface-mounted and suspended panel lights.'),
+            ('Architectural & Acoustic Lighting', 'Precision-optics architectural luminaires.\nHarmony Glow acoustic lighting integrating PET sound-absorbing materials.\nDecorative up-and-down wall washers.'),
+            ('Smart Lighting & Drivers', 'Casambi IoT, Bluetooth, Zigbee, and Wi-Fi smart controls.\nAdvanced driver solutions including DALI/DALI-2 and 0-10V dimming.'),
+        ],
+        'products': "High-efficiency recessed downlights, modular track lights, surface-mounted and suspended panel lights; precision-optics architectural luminaires, Harmony Glow acoustic lighting, decorative wall washers; Casambi IoT, Bluetooth, Zigbee and Wi-Fi smart controls, DALI/DALI-2 and 0-10V dimming drivers."
+    },
+    'enrich': {
+        'name': 'Enrich Lighting', 'img': 'enrich.png', 'color': '#27ae60',
+        'summary': "Enrich Lighting is a high-tech manufacturer specializing in advanced commercial, architectural, and industrial LED lighting solutions. Founded with a strong commitment to R&D and eco-friendly innovation, the brand offers cutting-edge products like LED Linear Lights, Architectural Pendant Fixtures, and Industrial High Bay Lights.",
+        'desc': (
+            "Shenzhen Enrich Lighting Co., Ltd. is a professional high-tech enterprise dedicated to the research, "
+            "development, manufacturing, and technical service of LED semiconductor illumination. Operating "
+            "advanced production facilities under strict ISO9001 and international quality standards, Enrich "
+            "Lighting delivers energy-efficient, long-lasting, and visually striking lighting solutions for global "
+            "commercial, office, and industrial spaces."
+        ),
+        'categories': [
+            ('LED Linear & Profile Lights', 'Sleek extruded aluminum designs customized in straight, curved, ring, and geometric shapes for modern architectural aesthetics.'),
+            ('Acoustic LED Lighting', 'Sound-absorbing functional fixtures combining noise reduction with uniform illumination for open-plan offices.'),
+            ('Pendant & Decorative Chandeliers', 'Contemporary statement fixtures featuring tunable CCT, dimming capabilities, and smart controls.'),
+            ('Commercial & Recessed Downlights', 'High-efficiency directional and general illumination fixtures for retail and corporate interiors.'),
+            ('Industrial & Outdoor Luminaires', 'Robust LED High Bay Lights and waterproof IP65/IP66 linear systems designed for demanding work environments.'),
+        ],
+        'products': "Extruded aluminum LED linear and profile lights in straight, curved, ring and geometric shapes; acoustic LED lighting; pendant and decorative chandeliers with tunable CCT and smart controls; commercial and recessed downlights; LED high bay lights and waterproof IP65/IP66 linear systems."
+    },
+    'euleep': {
+        'name': 'Euleep Lighting', 'img': 'euleep.png', 'color': '#e74c3c',
+        'summary': "Euleep Lighting is a specialized LED lighting manufacturer focused on custom oversized, curved, and linear fixtures as well as functional commercial and residential solutions. They deliver energy-efficient, high-quality designs with comprehensive project support.",
+        'desc': (
+            "Specialty: Large-scale custom curved shapes, rings, and linear architectural systems.\n"
+            "Services: End-to-end support including custom design, layout planning, and project budgeting.\n"
+            "Markets: Global commercial, retail, fitness, and residential applications."
+        ),
+        'categories': [
+            ('Ring & Circle Lights', 'Circular fixtures, ring pendant lights, and solid circle chandeliers.'),
+            ('Linear LED Systems', 'Seamless linkable aluminum profile and pendant lights for modern workspaces and studios.'),
+            ('Commercial & Utility Fixtures', 'LED downlights, cabinet lights, motion sensor lights, and high-bay industrial lights.'),
+        ],
+        'products': "Circular fixtures, ring pendant lights and solid circle chandeliers; linkable aluminum profile and pendant linear LED systems; LED downlights, cabinet lights, motion sensor lights and high-bay industrial lights."
+    },
+    'passun': {
+        'name': 'Passun Lighting', 'img': 'passun.png', 'color': '#8e44ad',
+        'summary': "Passun Lighting is a premier manufacturer and supplier of advanced LED and aluminum architectural, residential, and outdoor lighting fixtures. The brand offers core product ranges including architectural spotlights, magnetic track lights, outdoor garden and wall lights, and indoor linear profiles.",
+        'desc': (
+            "Passun Lighting is an established global leader in innovative lighting design and manufacturing, with "
+            "roots tracing back over two decades. Known for blending performance with modern aesthetics, the "
+            "company specializes in producing durable high-power LED systems and precision-engineered aluminum "
+            "fixtures. Serving global residential, commercial, and architectural markets, Passun emphasizes "
+            "factory-direct value, robust R&D, and versatile OEM/ODM capabilities."
+        ),
+        'categories': [
+            ('Architectural & Commercial Lighting', 'Surface/recessed downlights, adjustable surface spotlights, and flexible 48V magnetic track systems designed for modern retail, hospitality, and office spaces.'),
+            ('Outdoor & Landscape Lighting', 'Weather-resistant IP65 wall sconces, lawn bollards, and garden path lights engineered from high-grade aluminum with warm color temperatures (3000K) and long-term warranties.'),
+            ('Residential & Interior Fixtures', 'Stylish pendant profiles, decorative wall fixtures, and modern chandeliers tailored for contemporary homes.'),
+            ('Components & Basics', 'LED panels, lamp casings, strip lights, and specialized housings (GU10, AR111) built for professional installation flexibility.'),
+        ],
+        'products': "Surface/recessed downlights, adjustable spotlights and 48V magnetic track systems; IP65 wall sconces, lawn bollards and garden path lights; pendant profiles, decorative wall fixtures and chandeliers; LED panels, lamp casings, strip lights and GU10/AR111 housings."
+    },
+    'bravo-cable-trays': {
+        'name': 'Bravo Cable Trays', 'img': 'bravo-cable-trays.png', 'color': '#7f8c8d',
+        'summary': "Bravo Cable Trays is a trusted ISO 9001:2015 certified manufacturer and supplier specializing in high-quality cable management solutions, offering core products like ladder cable trays, perforated cable trays, and industrial cable ducts. Their systems provide safe, durable support for electrical and data networks across industrial and commercial spaces.",
+        'desc': (
+            "Trusted Leader: Recognized for reliability, high performance, and innovation in cable support "
+            "systems.\n"
+            "Quality Standards: Operates as an ISO 9001:2015 certified enterprise ensuring sturdy manufacturing.\n"
+            "Wide Application: Serves electrical, construction, automotive, power distribution, and data center "
+            "sectors."
+        ),
+        'categories': [
+            ('Ladder Type Cable Trays', 'Built for heavy-duty power cables and massive infrastructure work.'),
+            ('Perforated Type Cable Trays', 'Designed with ventilation holes to prevent heat buildup in cables.'),
+            ('Industrial Cable Ducts', 'Secure and enclosed setups for routing complex wiring safely.'),
+            ('Wire Mesh Trays', 'Flexible, lightweight open-wire builds for fast data and network routing.'),
+            ('FRP Cable Trays', 'Fiber-reinforced plastic options built for harsh, chemical, or corrosive environments.'),
+            ('Underfloor Trunking Systems', 'Discreet cable management solutions for commercial floors.'),
+        ],
+        'products': "Ladder type and perforated type cable trays, industrial cable ducts, wire mesh trays, FRP cable trays for corrosive environments, underfloor trunking systems."
+    },
+    'asiatic': {
+        'name': 'Asiatic Electrical and Switchgear', 'img': 'asiatic.png', 'color': '#2c3e50',
+        'summary': "Established in 1972, Asiatic Electrical and Switchgear has over five decades of expertise in designing and manufacturing reliable low-voltage and medium-voltage power distribution systems. Their core medium-voltage offerings include 11–36 kV Vacuum Circuit Breaker (VCB) panels, compact substations, and robust outdoor distribution equipment.",
+        'desc': (
+            "Founded: 1972 with extensive experience in power distribution.\n"
+            "Focus: High-performance engineering for safe, efficient electrical networks.\n"
+            "Reach: Trusted supplier for utility, industrial, and commercial power systems."
+        ),
+        'categories': [
+            ('11–36 kV VCB Panels', 'Indoor and outdoor metal-clad vacuum circuit breaker panels designed for dependable circuit protection and fault isolation.'),
+            ('Compact Substations (PSS/CSS)', 'Factory-built, skid- or enclosure-mounted transformer substations for space-saving MV distribution.'),
+            ('MV Protection & Switching Equipment', '11–33 kV silicon insulators, surge arrestors, drop-out fuse cutouts, and air break switches.'),
+            ('Low-Voltage Support Gear', 'Distribution boards, feeder pillars, and heavy-duty LV cutouts.'),
+        ],
+        'products': "11–36 kV indoor and outdoor metal-clad VCB panels; compact substations (PSS/CSS); 11–33 kV silicon insulators, surge arrestors, drop-out fuse cutouts and air break switches; distribution boards, feeder pillars and heavy-duty LV cutouts."
+    },
+    'ortea-next': {
+        'name': 'Ortea Next', 'img': 'ortea-next.png', 'color': '#1b4f8a',
+        'summary': "Founded in Italy in 1969, Ortea Next is a global leader in power quality and energy efficiency solutions. The brand provides robust technological systems—including voltage stabilizers, power factor correction systems, and active harmonic filters—to over 100 countries, ensuring stable, safe, and efficient industrial power networks.",
+        'desc': (
+            "Founded in Italy in 1969, Ortea Next is a global leader in power quality and energy efficiency "
+            "solutions. The brand provides robust technological systems—including voltage stabilizers, power "
+            "factor correction systems, and active harmonic filters—to over 100 countries, ensuring stable, safe, "
+            "and efficient industrial power networks."
+        ),
+        'categories': [
+            ('Voltage Stabilizers', 'Electro-mechanical and static digital voltage regulators (such as Vega, Orion, and Sirius) designed to protect sensitive equipment from grid fluctuations.'),
+            ('Voltage Sag & Micro-Interruption Compensators', 'High-speed systems that eliminate sudden voltage drops and micro-interruptions without requiring batteries.'),
+            ('Power Factor Correction Systems', 'Low and medium-voltage automated correction units that lower reactive energy costs and ensure regulatory compliance.'),
+            ('Active Harmonic Filters', 'Advanced filter lines that eradicate electrical harmonics to prevent equipment failure and boost grid performance.'),
+            ('LV Transformers and Reactors', 'Custom-designed low-voltage isolation units and chokes built to reduce power losses.'),
+            ('Smart Energy Efficiency Devices', 'Dynamic voltage optimizers (such as Enersolve and ComEC) created to cut energy consumption and secure a fast return on investment.'),
+        ],
+        'products': "Vega, Orion and Sirius voltage stabilizers; voltage sag and micro-interruption compensators; low and medium-voltage power factor correction systems; active harmonic filters; LV transformers and reactors; Enersolve and ComEC dynamic voltage optimizers."
+    },
+    'elettromeccanica-piossasco': {
+        'name': 'Elettromeccanica Piossasco', 'img': 'elettromeccanica-piossasco.png', 'color': '#34495e',
+        'summary': "Founded in 1962 and operating from Via Giovanni Berchet 24, Piossasco (TO), Italy, Elettromeccanica Piossasco Srl delivers high-precision, customized electromechanical solutions. Combining rigorous European raw material sourcing, ISO quality frameworks, and CEI EN 60076 compliant testing, the company ensures complete operational continuity and environmental compliance (E3-C2-F1 certifications) for civil, industrial, and major infrastructural projects worldwide.",
+        'desc': (
+            "Founded in 1962 and operating from Via Giovanni Berchet 24, Piossasco (TO), Italy, Elettromeccanica "
+            "Piossasco Srl delivers high-precision, customized electromechanical solutions. Combining rigorous "
+            "European raw material sourcing, ISO quality frameworks, and CEI EN 60076 compliant testing, the "
+            "company ensures complete operational continuity and environmental compliance (E3-C2-F1 "
+            "certifications) for civil, industrial, and major infrastructural projects worldwide."
+        ),
+        'categories': [
+            ('Cast Resin Transformers', 'High-performance units ranging from 50 kVA to 4000+ kVA with insulation classes up to 24 kV; ideal for eco-friendly, low-maintenance indoor and industrial deployment.'),
+            ('Oil-Immersed Transformers', 'Three-phase distribution units spanning 50 kVA to 6000 kVA (up to 33 kV), equipped with robust porcelain bushings, conservators, and overpressure safety values.'),
+            ('Dry-Type Transformers', 'Compact low-to-medium voltage configurations built with pure copper windings for specialized localized power regulation.'),
+            ('Custom & Special Transformers', 'Tailor-made engineering variants explicitly designed around unique client voltage requirements, spatial limitations, and harsh tropical or arctic operating environments.'),
+            ('After-Sales & Maintenance Services', 'Full lifecycle support featuring 24-hour diagnostic assistance, on-site testing, and specialized repairs.'),
+        ],
+        'products': "Cast resin transformers (50 kVA to 4000+ kVA, up to 24 kV); oil-immersed three-phase distribution transformers (50 kVA to 6000 kVA, up to 33 kV); dry-type transformers with pure copper windings; custom and special transformers; after-sales and maintenance services."
+    },
 }
 
 # ── ROUTES ────────────────────────────────────────────────────────────────────
